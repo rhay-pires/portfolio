@@ -351,7 +351,7 @@
 #resto .vid .big em { color: var(--amarelo); }
 
 /* fundo dos carrosséis: preto com pontinhos (opção 1) */
-#resto .dsg{background:radial-gradient(rgba(255,255,255,.13) 2.5px,transparent 3px) 50% 0/34px 34px,#141212}
+#resto .dsg{background:radial-gradient(rgba(255,255,255,.18) 2.5px,transparent 3px) 50% 0/34px 34px,#278553}
 #resto .dsg .big,#resto .dsg__lead,#resto .passa__n{color:#fff!important}#resto .dsg .big em{color:var(--amarelo)}#resto .abas button[aria-pressed=true]{background:var(--amarelo);color:#141212}#resto .passa button{background:#fff;color:#141212}#resto .ad5{fill:var(--rosa)}
 
 /* "Como tudo começou": verde, cor que nenhuma outra parte usa */

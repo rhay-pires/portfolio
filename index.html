@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rhayanne Pires · Tecnologia, edição de vídeo e design</title>
+<title>Rhayanne Pires · Programadora, editora de vídeo e social media</title>
 <meta name="description" content="Sites, plataformas, vídeos e conteúdo para redes sociais. Conheça meus projetos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Rhayanne Pires · Tecnologia, edição de vídeo e design">
+<meta property="og:title" content="Rhayanne Pires · Programadora, editora de vídeo e social media">
 <meta property="og:description" content="Sites, plataformas, vídeos e conteúdo para redes sociais. Conheça meus projetos.">
 <meta property="og:url" content="https://rhay-pires.github.io/portfolio/">
 <meta property="og:image" content="https://rhay-pires.github.io/portfolio/img/previa-link.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="jogo.css">
 <style>
 :root { --carvao: #141212; --rosa: #f0239a; --rosa2: #f78cc5; --rosa3: #fcd3e8; --amarelo: #fff1a8; --papel: #fbf7f2;
   --sans: "Plus Jakarta Sans", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; }
@@ -69,7 +71,7 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
 .trilha { position: absolute; inset: 0 auto 0 0; display: flex; height: 100%; will-change: transform; }
 .trilha img { display: block; height: 100%; width: max(100vw, 177.8svh); object-fit: cover; flex: none; }
 .capa h1 { position: absolute; z-index: 2; top: clamp(88px, 11svh, 120px); left: 50%; translate: -50% 0; margin: 0; width: min(1000px, 90vw); text-align: center;
-  color: var(--carvao); font: 800 clamp(34px, 4.4vw, 72px)/.92 var(--sans); letter-spacing: -.055em; }
+  color: var(--carvao); font: 800 clamp(34px, 4.4vw, 72px)/1.1 var(--sans); letter-spacing: -.055em; }
 /* a cor da letra muda exatamente onde a parede muda (o degradê é posicionado no script), então nunca some no meio da troca */
 .capa h1 .p { display: inline-block; padding: .2em .12em; margin: -.2em -.12em; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-color: var(--carvao); }
 .capa h1 .s { font: 400 italic 1.1em/.8 var(--serif); letter-spacing: -.02em; }
@@ -118,14 +120,14 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
       <img src="img/cenarios/cor-set.webp" alt="">
       <img src="img/cenarios/cor-design.webp" alt="">
     </div>
-    <h1><span class="p">Tecnologia,</span><br><span class="p s">edição de vídeo</span> <span class="p">e design.</span></h1>
+    <h1><span class="p">Programadora,</span><br><span class="p s">editora de vídeo</span> <span class="p">e social media.</span></h1>
     <div class="sombra"></div>
-    <video class="anda" src="img/andando-v3-leve.webm" autoplay muted loop playsinline aria-label="Avatar da Rhay andando"></video>
+    <video class="anda" src="img/andando-3d.webm" autoplay muted loop playsinline aria-label="Avatar da Rhay andando"></video>
     <script>
     /* Safari e qualquer navegador de iPhone não mostram vídeo webm com fundo transparente: ali entra a versão em imagem animada */
     (() => { const u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1), safari = /Safari/.test(u) && !/Chrome|Chromium|Edg|Firefox|Android/.test(u);
       const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!ios && !safari && !parado) return; const v = document.querySelector('.anda'), i = new Image(); i.className = 'anda'; i.alt = 'Avatar da Rhay andando'; i.src = parado ? 'img/andando-parada.webp' : 'img/andando-v3-iphone.webp'; v.replaceWith(i); })();
+      if (!ios && !safari && !parado) return; const v = document.querySelector('.anda'), i = new Image(); i.className = 'anda'; i.alt = 'Avatar da Rhay andando'; i.src = parado ? 'img/andando-3d-parada.webp' : 'img/andando-3d-iphone.webp'; v.replaceWith(i); })();
     </script>
   </div>
 </section>
@@ -134,7 +136,7 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
   <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
     <path d="M-100,230 C300,60 700,320 1100,120 S1500,60 1600,90 L1600,420 L-100,420 Z" fill="#fbf7f2"/>
     <path id="curva" d="M-100,230 C300,60 700,320 1100,120 S1500,60 1600,90" fill="none" stroke="#f0239a" stroke-width="86" stroke-linecap="round"/>
-    <text dy="16"><textPath id="tp" href="#curva" startOffset="0">sites ✺ edição de vídeo ✺ design ✺ disponível para projetos ✺ sites ✺ edição de vídeo ✺ design ✺ disponível para projetos ✺ sites ✺ edição de vídeo ✺ design ✺</textPath></text>
+    <text dy="16"><textPath id="tp" href="#curva" startOffset="0">sites ✺ edição de vídeo ✺ social media ✺ disponível para projetos ✺ sites ✺ edição de vídeo ✺ social media ✺ disponível para projetos ✺ sites ✺ edição de vídeo ✺ social media ✺</textPath></text>
   </svg>
 </div>
 
@@ -145,7 +147,7 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
       <span class="foto__leg">eu, hoje</span>
       <ul class="loves" aria-label="Do que eu gosto">
         <li class="t1"><span aria-hidden="true">📖</span> leitura</li>
-        <li class="t2"><span aria-hidden="true">🏃‍♀️</span> corrida</li>
+        <li class="t2"><span aria-hidden="true">🏋️‍♀️</span> treino</li>
         <li class="t3"><span aria-hidden="true">🎬</span> filmes e séries</li>
         <li class="t4"><span aria-hidden="true">✍️</span> resenhas</li>
       </ul>
@@ -154,14 +156,14 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
       <h2 class="big">Oi, eu sou a Rhayanne <span class="wave" aria-hidden="true">👋</span></h2>
       <p class="about__form">Formada em Letras · estudante de TI</p>
       <p class="about__txt">Trabalho com desenvolvimento web, edição de vídeo e redes sociais. Crio sites, plataformas, dashboards, vídeos, posts e stories, usando inteligência artificial como ferramenta no processo.</p>
-      <p class="about__txt">Fora do computador, eu leio muito, corro e não largo um bom filme ou uma série. É sobre isso que eu falo no Instagram e no TikTok.</p>
+      <p class="about__txt">Fora do computador, eu leio muito, treino e não largo um bom filme ou uma série. É sobre isso que eu falo no Instagram e no TikTok.</p>
     </div>
   </div></section>
 
   <section class="faco" aria-label="O que eu faço">
-    <div class="sala sala--tec"><div class="wrap row2 rv"><small class="eb">O que eu faço</small><span class="n">01</span><h3>Programo</h3><p>Sites, plataformas e dashboards, da parte que a pessoa vê à lógica que faz tudo funcionar.</p></div></div>
-    <div class="sala sala--set"><div class="wrap row2 rv"><span class="n">02</span><h3>Edito</h3><p>Cortes, legendas e motion graphics. Também gero cenas com IA e faço a edição dos vídeos.</p></div></div>
-    <div class="sala sala--des"><div class="wrap row2 rv"><span class="n">03</span><h3>Crio</h3><p>Design de posts, stories e reels para redes sociais. Também analiso os números dos perfis.</p></div></div>
+    <div class="sala sala--tec"><div class="wrap row2 rv"><small class="eb">O que eu faço</small><span class="n">01</span><h3>Programo</h3><p>Sites, plataformas e dashboards, da parte que a pessoa vê à lógica que faz tudo funcionar.</p><a class="pill" href="#trabalhos">Ver projetos <em>↓</em></a></div></div>
+    <div class="sala sala--set"><div class="wrap row2 rv"><span class="n">02</span><h3>Edito</h3><p>Cortes, legendas e motion graphics. Também gero cenas com IA e faço a edição dos vídeos.</p><a class="pill" href="#video">Ver vídeos <em>↓</em></a></div></div>
+    <div class="sala sala--des"><div class="wrap row2 rv"><span class="n">03</span><h3>Crio</h3><p>Posts, carrosséis, stories e reels para redes sociais. Também analiso os números dos perfis.</p><a class="pill" href="#design">Ver posts <em>↓</em></a></div></div>
   </section>
 
   <section class="band projs" id="trabalhos"><div class="wrap">
@@ -169,63 +171,109 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
     <div class="pgrid">
       <article class="proj rv" style="--c:#fc88bd">
         <a class="proj__img" href="projetos/lume/caso.html"><img src="projetos/lume/caso/v4/capa.webp" alt="Capa da loja Lume: vídeo de uma mulher passando sérum e o nome LUME" width="1440" height="900" loading="lazy"></a>
+        <p class="proj__tipo">Autoral · marca fictícia</p>
         <h3>Lume</h3>
         <p class="proj__lead">Loja de skincare com quiz de rotina.</p>
         <p class="proj__desc">A pessoa responde a 3 perguntas, recebe uma sugestão de rotina com o motivo de cada produto e finaliza a compra com Pix ou cartão na própria página.</p>
+        <p class="proj__tec"><b>Por dentro</b><span>Entrega, pagamento e confirmação acontecem na própria sacola, sem trocar de página. O pagamento é simulado.</span></p>
         <p class="proj__tools">HTML · CSS · JavaScript · imagens geradas por IA</p>
         <p class="proj__links"><a class="pill" href="projetos/lume/index.html" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="projetos/lume/caso.html">Como fiz <em>→</em></a></p>
       </article>
       <article class="proj rv" style="--c:#2437f5">
         <a class="proj__img" href="projetos/ingles/caso.html"><img src="projetos/ingles/caso/capa.webp" alt="Capa do Inglês de Reunião: título com sem travar em marca-texto amarelo e a aula do Rafa em vídeo" width="1440" height="1000" loading="lazy"></a>
+        <p class="proj__tipo">Autoral · curso fictício</p>
         <h3>Inglês de Reunião</h3>
         <p class="proj__lead">Página de venda de um curso de inglês.</p>
         <p class="proj__desc">Quem visita assiste a um trecho de aula, responde ao chefe numa reunião simulada e compra no fim, com Pix ou cartão.</p>
+        <p class="proj__tec"><b>Por dentro</b><span>A legenda acende junto com a fala, e o vídeo pausa sozinho quando a pessoa rola para longe.</span></p>
         <p class="proj__tools">HTML · CSS · JavaScript · imagens e vídeo gerados por IA</p>
         <p class="proj__links"><a class="pill" href="projetos/ingles/index.html" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="projetos/ingles/caso.html">Como fiz <em>→</em></a></p>
       </article>
       <article class="proj rv" style="--c:#fdd452">
         <div class="proj__img"><img src="projetos/kiki/caso/telas.webp" alt="Partes de três telas do app Kiki no celular, com dados fictícios" width="1600" height="1000" loading="lazy"><span class="tag-f">dados fictícios</span></div>
+        <p class="proj__tipo">Projeto pessoal</p>
         <h3>Kiki</h3>
         <p class="proj__lead">Dashboard pessoal de rotina e finanças.</p>
-        <p class="proj__desc">Desenvolvi meu dashboard para organizar tarefas, agenda, faturas, leituras e ideias de posts. Funciona no iPhone, até sem internet. As telas usam dados fictícios.</p>
+        <p class="proj__desc">Desenvolvi meu dashboard para organizar tarefas, agenda, faturas, leituras e ideias de posts. As telas usam dados fictícios.</p>
+        <p class="proj__tec"><b>Por dentro</b><span>Instala no celular sem passar por loja de aplicativos e abre mesmo sem conexão.</span></p>
         <p class="proj__tools">HTML · CSS · JavaScript · Firebase</p>
+      </article>
+    </div>
+    <h3 class="mid rv">Estúdios que criei <em>e uso para postar</em></h3>
+    <div class="pgrid pgrid--2">
+      <article class="proj rv" id="estudio-reels" style="--c:#2437f5">
+        <div class="proj__img proj__arte"><img src="projetos/estudios/reels-ilustra.webp" alt="Ilustração de um celular com um vídeo e uma linha do tempo de edição" width="1440" height="990" loading="lazy"></div>
+        <p class="proj__tipo">Ferramenta própria</p>
+        <h3>Estúdio de Reels</h3>
+        <p class="proj__lead">Prepara a edição dos meus vídeos.</p>
+        <p class="proj__desc">Um app que criei para organizar a edição, do vídeo bruto à versão final, com ajuda de IA.</p>
+        <p class="proj__tools">JavaScript · Node.js · FFmpeg · IA</p>
+      </article>
+      <article class="proj rv" id="estudio-carrossel" style="--c:#fdd452">
+        <div class="proj__img proj__arte"><img src="projetos/estudios/carrossel-ilustra.webp" alt="Ilustração de três slides sendo montados" width="1440" height="990" loading="lazy"></div>
+        <p class="proj__tipo">Ferramenta própria</p>
+        <h3>Estúdio de Carrossel</h3>
+        <p class="proj__lead">Monta os slides a partir de uma ideia.</p>
+        <p class="proj__desc">Um painel que criei para montar carrosséis com a cara do meu perfil, do roteiro à arte pronta.</p>
+        <p class="proj__tools">JavaScript · Canvas · Node.js · IA</p>
       </article>
     </div>
     <h3 class="mid rv">Da faculdade <em>e de teste técnico</em></h3>
     <div class="pgrid pgrid--2">
       <article class="proj rv" style="--c:#fdd452">
         <a class="proj__img" href="https://github.com/rhay-pires/assistente-de-estagio" target="_blank" rel="noopener"><img src="projetos/faculdade/prime.webp" alt="Tela inicial do Prime: envio do currículo e da vaga" width="1440" height="825" loading="lazy"></a>
+        <p class="proj__tipo">Faculdade · em grupo</p>
         <h3>Prime</h3>
         <p class="proj__lead">Compara o currículo do aluno com a vaga de estágio.</p>
-        <p class="proj__desc">Remove dados pessoais do texto antes de enviar para a IA e apresenta a análise sem decidir se a pessoa serve ou não para a vaga. Projeto feito em grupo.</p>
+        <p class="proj__desc">Remove dados pessoais do texto antes de enviar para a IA e apresenta a análise sem decidir se a pessoa serve ou não para a vaga.</p>
+        <p class="proj__tec"><b>Por dentro</b><span>O filtro que tira os dados pessoais é código comum, não depende da IA. São 40 testes automáticos.</span></p>
         <p class="proj__tools">Next.js · TypeScript · IA</p>
         <p class="proj__links"><a class="pill pill--claro" href="https://github.com/rhay-pires/assistente-de-estagio" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
       </article>
       <article class="proj rv" style="--c:#fcd3e8">
         <a class="proj__img" href="https://github.com/rhay-pires/anamnese-clinica" target="_blank" rel="noopener"><img src="projetos/faculdade/anamnese.webp" alt="Painel da Anamnese Clínica com pacientes fictícios" width="1440" height="825" loading="lazy"></a>
+        <p class="proj__tipo">Faculdade · em grupo</p>
         <h3>Anamnese Clínica</h3>
         <p class="proj__lead">Organiza o que o paciente conta antes da consulta.</p>
-        <p class="proj__desc">A pessoa responde a perguntas com apoio de IA, e o profissional recebe o relato organizado para revisar. O sistema não faz diagnóstico. Projeto feito em grupo.</p>
+        <p class="proj__desc">A pessoa responde a perguntas com apoio de IA, e o profissional recebe o relato organizado para revisar. O sistema não faz diagnóstico.</p>
+        <p class="proj__tec"><b>Por dentro</b><span>Cada profissional vê só os próprios atendimentos, e o link do paciente expira em 7 dias.</span></p>
         <p class="proj__tools">Next.js · TypeScript · PostgreSQL · IA</p>
         <p class="proj__links"><a class="pill pill--claro" href="https://github.com/rhay-pires/anamnese-clinica" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
       </article>
       <article class="proj rv" style="--c:#2437f5">
         <a class="proj__img" href="https://faculdade-ouvidoria.infinityfreeapp.com" target="_blank" rel="noopener"><img src="projetos/faculdade/ouvidoria.webp" alt="Formulário da Ouvidoria acadêmica" width="1440" height="825" loading="lazy"></a>
+        <p class="proj__tipo">Projeto da faculdade</p>
         <h3>Ouvidoria acadêmica</h3>
         <p class="proj__lead">Um canal para o aluno falar com a faculdade.</p>
         <p class="proj__desc">A pessoa registra uma manifestação, recebe um protocolo e acompanha por ele.</p>
+        <p class="proj__tec"><b>Por dentro</b><span>A pessoa não precisa se identificar, e as consultas ao banco são protegidas contra SQL injection.</span></p>
         <p class="proj__tools">React · PHP · MySQL</p>
         <p class="proj__links"><a class="pill" href="https://faculdade-ouvidoria.infinityfreeapp.com" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="https://github.com/rhay-pires/faculdade_ouvidoria" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
       </article>
       <article class="proj rv" style="--c:#fc88bd">
         <a class="proj__img" href="https://rhay-pires.github.io/lince/" target="_blank" rel="noopener"><img src="projetos/faculdade/lince.webp" alt="Tela de pedido do Lince Delivery" width="1440" height="825" loading="lazy"></a>
+        <p class="proj__tipo">Teste técnico · em dupla</p>
         <h3>Lince Delivery</h3>
         <p class="proj__lead">Teste técnico de uma vaga júnior.</p>
-        <p class="proj__desc">As regras de frete, cupom e pedido mínimo funcionando num delivery, com 10 testes. Feito em dupla.</p>
+        <p class="proj__desc">As regras de frete, cupom e pedido mínimo funcionando num delivery, com 10 testes.</p>
+        <p class="proj__tec"><b>Por dentro</b><span>A primeira versão aceitava distância negativa. Corrigimos o erro e ele virou mais um teste.</span></p>
         <p class="proj__tools">JavaScript · Python</p>
         <p class="proj__links"><a class="pill" href="https://rhay-pires.github.io/lince/" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="https://github.com/rhay-pires/lince" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
       </article>
     </div>
+  </div></section>
+
+  <section class="band dsg" id="design"><div class="dsg__ad" aria-hidden="true"><svg class="ad ad1" viewBox="0 0 100 100"><path d="M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z"/></svg><svg class="ad ad2" viewBox="0 0 100 100"><path d="M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z"/></svg><svg class="ad ad3" viewBox="0 0 100 100"><path d="M50 4c5 30 16 41 46 46-30 5-41 16-46 46C45 66 34 55 4 50 34 45 45 34 50 4z"/></svg><svg class="ad ad4" viewBox="0 0 100 100"><path d="M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z"/></svg><svg class="ad ad5" viewBox="0 0 100 100"><path d="M50 4c5 30 16 41 46 46-30 5-41 16-46 46C45 66 34 55 4 50 34 45 45 34 50 4z"/></svg><svg class="ad ad6" viewBox="0 0 100 100"><path d="M50 4c5 30 16 41 46 46-30 5-41 16-46 46C45 66 34 55 4 50 34 45 45 34 50 4z"/></svg></div><div class="wrap">
+    <div class="parte rv"><h2 class="big">Carrosséis <em>e capas</em></h2></div>
+    <p class="dsg__lead rv">Posts que criei para o meu perfil de livros, filmes e séries. Escolha um e passe as cartas.</p>
+    <div class="abas rv"><button type="button" data-leque="livros" aria-pressed="true">27 livros pra 2027</button><button type="button" data-leque="natal" aria-pressed="false">Filmes de Natal</button><button type="button" data-leque="estreias" aria-pressed="false">7 estreias</button><button type="button" data-leque="capas" aria-pressed="false">Capas</button></div>
+    <div class="roda">
+      <div class="leque" id="leque-livros" role="group" tabindex="0" aria-label="27 livros pra 2027"><img src="assets/design/27-livros-pra-2027-01-capa.webp" width="640" height="800" loading="lazy" draggable="false" alt="Capa do carrossel 27 livros pra 2027"><img src="assets/design/27-livros-pra-2027-02-nao-e-so-voce.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com dado sobre leitura no Brasil"><img src="assets/design/27-livros-pra-2027-03-o-vilao-e-o-tempo.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide sobre falta de tempo para ler"><img src="assets/design/27-livros-pra-2027-04-como-nao-cair.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com 4 jeitos de manter a meta de leitura"><img src="assets/design/27-livros-pra-2027-05-curtinhos.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com livros curtinhos"><img src="assets/design/27-livros-pra-2027-08-romance-leve.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com romances leves"><img src="assets/design/27-livros-pra-2027-11-fantasia.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com livros de fantasia"><img src="assets/design/27-livros-pra-2027-14-final.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide final do carrossel de livros"></div>
+      <div class="leque" id="leque-natal" role="group" tabindex="0" aria-label="Filmes de Natal" hidden><img src="assets/design/filmes-de-natal-01-capa.webp" width="640" height="800" loading="lazy" draggable="false" alt="Capa do carrossel Qual filme de Natal ver pelo seu humor"><img src="assets/design/filmes-de-natal-02-romance.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com filmes de Natal de romance"><img src="assets/design/filmes-de-natal-03-comedia.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com filmes de Natal de comédia"><img src="assets/design/filmes-de-natal-04-chorar.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com filmes de Natal para chorar"><img src="assets/design/filmes-de-natal-05-magia.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com filmes de Natal cheios de magia"><img src="assets/design/filmes-de-natal-06-esperanca.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide com filmes de Natal sobre esperança"><img src="assets/design/filmes-de-natal-07-final.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide final do carrossel de filmes de Natal"></div>
+      <div class="leque" id="leque-estreias" role="group" tabindex="0" aria-label="7 estreias" hidden><img src="assets/design/7-estreias-01-capa.webp" width="640" height="800" loading="lazy" draggable="false" alt="Capa do carrossel 7 estreias"><img src="assets/design/7-estreias-02-orgulho-e-preconceito.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide de Orgulho e Preconceito"><img src="assets/design/7-estreias-03-only-murders.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide de Only Murders in the Building"><img src="assets/design/7-estreias-04-maxton-hall.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide de Maxton Hall"><img src="assets/design/7-estreias-07-emily-in-paris.webp" width="640" height="800" loading="lazy" draggable="false" alt="Slide de Emily in Paris"></div>
+      <div class="leque" id="leque-capas" role="group" tabindex="0" aria-label="Capas" hidden><img src="assets/design/capas-de-reels-percy-jackson.webp" width="480" height="853" loading="lazy" draggable="false" alt="Capa de reel de Percy Jackson"><img src="assets/design/capas-de-reels-sabia-dessa.webp" width="480" height="853" loading="lazy" draggable="false" alt="Capa de reel do quadro Sabia dessa"><img src="assets/design/capas-de-reels-em-chamas.webp" width="480" height="853" loading="lazy" draggable="false" alt="Capa de reel de Em Chamas"><img src="assets/design/capas-de-reels-jogos-vorazes.webp" width="480" height="853" loading="lazy" draggable="false" alt="Capa de reel de Jogos Vorazes"><img src="assets/design/capas-de-reels-a-cabeca-do-santo.webp" width="480" height="853" loading="lazy" draggable="false" alt="Capa de reel de A Cabeça do Santo"></div>
+    </div>
+    <div class="passa"><button type="button" data-anda="-1" aria-label="Carta anterior">←</button><span class="passa__n" aria-live="off"><b>1</b> / <i>8</i></span><button type="button" data-anda="1" aria-label="Próxima carta">→</button></div>
   </div></section>
 
   <section class="band res" id="resultados"><div class="wrap">
@@ -247,31 +295,56 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
       <div class="print rv"><img src="assets/prova/interacoes-cel.webp" width="325" height="150" loading="lazy" alt="Print do painel do Instagram: 1.973 interações"></div>
       <p class="prova__nota rv">Prints do painel profissional do Instagram, em 23/12/2026.</p>
     </div>
-    <p class="res__mid rv">Os vídeos que mais rodaram</p>
-    <div class="phones">
-      <figure class="phone rv"><video data-src="assets/resultados/percy.mp4" poster="assets/resultados/percy.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>4.260</b> views<span>Percy Jackson pra quem nunca viu</span></figcaption></figure>
-      <figure class="phone rv"><video data-src="assets/resultados/grinch-v2.mp4" poster="assets/resultados/grinch.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.601</b> views<span>Por que o Grinch odeia o Natal</span></figcaption></figure>
-      <figure class="phone rv"><video data-src="assets/resultados/jv1.mp4" poster="assets/resultados/jv1.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.592</b> views<span>Jogos Vorazes em 1 minuto</span></figcaption></figure>
-      <figure class="phone rv"><video data-src="assets/resultados/santo.mp4" poster="assets/resultados/santo.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.359</b> views<span>A Cabeça do Santo</span></figcaption></figure>
+    <div class="rodou" id="video">
+      <h3 class="rodou__t rv">Os vídeos <em>que mais rodaram</em></h3>
+      <div class="phones">
+      <figure class="phone rv"><video data-src="assets/resultados/percy.mp4" poster="assets/resultados/percy.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>4.260</b> visualizações<span>Percy Jackson pra quem nunca viu</span></figcaption></figure>
+      <figure class="phone rv"><video data-src="assets/resultados/grinch-v2.mp4" poster="assets/resultados/grinch.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.601</b> visualizações<span>Por que o Grinch odeia o Natal</span></figcaption></figure>
+      <figure class="phone rv"><video data-src="assets/resultados/jv1.mp4" poster="assets/resultados/jv1.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.592</b> visualizações<span>Jogos Vorazes em 1 minuto</span></figcaption></figure>
+      <figure class="phone rv"><video data-src="assets/resultados/santo.mp4" poster="assets/resultados/santo.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.359</b> visualizações<span>A Cabeça do Santo</span></figcaption></figure>
+    </div>
     </div>
   </div></section>
 
   <section class="band tools" id="ferramentas"><div class="wrap">
     <h2 class="big rv">Ferramentas</h2>
     <div class="pile" id="pile">
-      <span class="st c1">JavaScript</span><span class="st c2">React</span><span class="st c3">Tailwind</span><span class="st c4">HTML</span><span class="st c5">CSS</span><span class="st c1">SQL</span><span class="st c2">PHP</span><span class="st c3">Python</span><span class="st c4">Firebase</span><span class="st c5">Git</span><span class="st c1">CapCut</span><span class="st c2">Hyperframes</span><span class="st c3">Flow</span><span class="st c4">Canva</span><span class="st c5">ChatGPT</span><span class="st c1">Claude</span>
+      <div class="pile__g"><h3>Front-end</h3><p><span class="st c1">HTML</span><span class="st c1">CSS</span><span class="st c1">JavaScript</span><span class="st c1">TypeScript</span><span class="st c1">React</span><span class="st c1">Next.js</span><span class="st c1">Tailwind</span><span class="st c1">Canvas</span><span class="st c1">Design responsivo</span></p></div>
+      <div class="pile__g"><h3>Back-end e dados</h3><p><span class="st c4">Node.js</span><span class="st c4">PHP</span><span class="st c4">Python</span><span class="st c4">APIs REST</span><span class="st c4">SQL</span><span class="st c4">PostgreSQL</span><span class="st c4">MySQL</span><span class="st c4">Supabase</span><span class="st c4">Firebase</span><span class="st c4">Drizzle ORM</span><span class="st c4">CRUD</span><span class="st c4">Autenticação</span><span class="st c4">Integração com IA</span></p></div>
+      <div class="pile__g"><h3>Testes e versão</h3><p><span class="st c5">Git</span><span class="st c5">GitHub</span><span class="st c5">Vitest</span><span class="st c5">Testes unitários</span><span class="st c5">GitHub Pages</span></p></div>
+      <div class="pile__g"><h3>Vídeo e design</h3><p><span class="st c3">CapCut</span><span class="st c3">Hyperframes</span><span class="st c3">Remotion</span><span class="st c3">FFmpeg</span><span class="st c3">Canva</span><span class="st c3">Photoshop</span></p></div>
+      <div class="pile__g"><h3>IA</h3><p><span class="st c2">ChatGPT</span><span class="st c2">Claude</span><span class="st c2">Claude Code</span><span class="st c2">Gemini</span><span class="st c2">Google Flow</span></p></div>
     </div>
   </div></section>
 
-  <section class="traj" id="trajetoria"><div class="mesa" id="mesa">
-    <h2 class="big">Como tudo começou</h2>
-    <div class="fotos">
-      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-crianca.webp" loading="lazy" alt="Rhay criança"></div><figcaption><p>Desde criança eu vivo no computador, fazendo montagem no PhotoScape.</p></figcaption></figure>
-      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-medio.webp" loading="lazy" alt="Rhay no ensino médio, de uniforme"></div><figcaption><p>No ensino médio eu já editava vídeo.</p></figcaption></figure>
-      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-letras.webp" loading="lazy" alt="Rhay na faculdade de Letras, com livros"></div><figcaption><p>Aí fui fazer faculdade e me formei em Letras, na Unesp.</p></figcaption></figure>
-      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-ti.webp" loading="lazy" alt="Rhay em TI, de headphone"></div><figcaption><p>Um ano depois, comecei TI na Univesp, curso que ainda estou fazendo.</p></figcaption></figure>
-      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-hoje.webp" loading="lazy" alt="Rhay hoje"></div><figcaption><p>Hoje desenvolvo plataformas, edito vídeos e uso inteligência artificial como ferramenta.</p></figcaption></figure>
+  <section class="jogo" id="trajetoria"><div class="jogo__tela">
+    <div class="mundo"><h2><span>Como tudo</span> <span>começou</span></h2></div>
+    <div class="jogo__ela so-jogo" aria-hidden="true"><i class="sombra-j"></i><div class="corpo"></div><i class="brilho"></i></div>
+    <div class="mundo frente so-jogo" aria-hidden="true"></div>
+    <div class="jogo__luz so-jogo" aria-hidden="true"></div>
+    <div class="jogo__falas">
+      <p data-o="paleta"><span>Eu amava pintar. Aí ganhei um computador.</span></p>
+      <p data-o="pc"><span>Descobri o PhotoScape e comecei a fazer capas e banners.</span></p>
+      <p data-o="celular"><span>Depois veio o celular, e eu editava foto o tempo todo.</span></p>
+      <p data-o="tablet"><span>Do Photoshop, pulei pros editores de vídeo.</span></p>
+      <p data-o="varinha"><span>Fazia edits dos livros e filmes que eu amava.</span></p>
+      <p data-o="caderno"><span>Até trabalho de escola virava desculpa pra editar.</span></p>
+      <p data-o="livro"><span>Como eu também amava literatura, fui fazer Letras na Unesp.</span></p>
+      <p data-o="lousa"><span>Fiz estágio, dei aula e conheci de perto a educação no Brasil.</span></p>
+      <p data-o="criar"><span>Foram 4 anos muito bons. E eu nunca parei de criar.</span></p>
+      <p data-o="lampada"><span>Me formei e pensei: por que não trabalhar com o computador?</span></p>
+      <p data-o="teclado"><span>Eu já criava de tudo nele. Faltava aprender a programar.</span></p>
+      <p data-o="note"><span>Então entrei em TI na Univesp. Ainda estou nessa fase!</span></p>
+      <p data-o="reels"><span>Hoje edito vídeos, crio com IA e faço posts pra redes sociais.</span></p>
+      <p data-o="controle"><span>Também crio plataformas, às vezes com joguinho, tipo este aqui.</span></p>
+      <p data-o="foguete"><span>Depois da Univesp, quero fazer uma pós. Próxima fase!</span></p>
     </div>
+    <p class="jogo__fim so-jogo">E a aventura continua!<small></small></p>
+    <p class="jogo__fase so-jogo" aria-hidden="true"></p>
+    <div class="jogo__hud so-jogo" aria-hidden="true"><i></i><span>0/15</span></div>
+    <button class="jogo__som so-jogo" type="button" aria-pressed="false" aria-label="Som do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mudo" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Som</span></button>
+    <a class="jogo__sai so-jogo" href="#historia">Sair ↓</a>
+    <p class="jogo__dica so-jogo"><span>Role para andar</span><button class="jogo__pular" type="button">Pular</button></p>
   </div></section>
 
   <section class="band hist" id="historia"><div class="wrap">
@@ -281,38 +354,6 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
       <button class="hist__play" type="button" hidden><i aria-hidden="true"></i><span>Assistir</span></button>
     </div>
     <p class="hist__nota rv">Roteiro, motion e montagem feitos por mim. Aperte o play para ouvir.</p>
-  </div></section>
-
-  <section class="band y2k" id="infancia" aria-label="Internet de 2012"><div class="wrap">
-    <p class="y2k__lead rv">Em 2012 era assim: scrap no Orkut, plantação na fazendinha e foto no Facebook. Pode mexer.</p>
-    <div class="xp rv" id="xp">
-      <div class="xp__bar"><span>internet_da_rhay_2012.exe</span><i>_</i><i>□</i><i class="x">×</i></div>
-      <div class="xp__body">
-        <div class="dial"><p>Conectando à internet discada…</p><div class="dial__bar"><i></i></div><small>por favor, não tire o telefone do gancho</small></div>
-        <div class="xp__grid">
-          <div class="xp__col">
-            <div class="card perfil">
-              <div class="perfil__top"><img src="assets/eu-crianca.jpg" alt="Rhay criança segurando um tablet" loading="lazy"><div><strong>Rhay ★</strong><span>10 anos · interior de SP</span><span>fãs: 128 ★</span></div></div>
-              <p class="perfil__status">“Desde 2012 mexendo em coisas que não devia no computador.”</p>
-              <div class="perfil__meter"><span>confiável</span><i style="--v:3"></i><span>legal</span><i style="--v:3"></i><span>nerd</span><i style="--v:3"></i></div>
-              <p class="sorte" id="sorte" title="clique para outra sorte"><b>sorte do dia:</b> <span>Hoje seu código vai funcionar de primeira. Aproveite, é raro.</span> <small>(clique)</small></p>
-            </div>
-          </div>
-          <div class="card"><b>scraps (4)</b><div class="scraps" tabindex="0" role="group" aria-label="scraps">
-            <div class="scrap"><header><b>amigaa ♡</b><span>24/11/2012</span></header><p>migaaaa vc viu meu depoimento?? aceita lá *-*</p></div>
-            <div class="scrap"><header><b>best sz</b><span>19/11/2012</span></header><p>entra no msn logooo, tenho babado pra te contar kkkkk</p></div>
-            <div class="scrap"><header><b>divaah ✿</b><span>12/11/2012</span></header><p>amg faz uma montagem pra mim no photoscape?? suas fotos ficam lindas :3</p></div>
-            <div class="scrap"><header><b>bff forever</b><span>08/11/2012</span></header><p>amanhã guarda lugar pra mim na sala hein!! te dolu s2</p></div>
-          </div></div>
-          <div class="card farm" id="farm">
-            <span class="farm__sign">🌻 fazendinha da Rhay</span>
-            <div class="farm__hud"><span>Nível <span id="fLvl">1</span></span><div class="farm__xp"><i id="fXp"></i></div><span>💰 <span id="coins">0</span></span></div>
-            <div class="farm__grid" id="farmGrid"></div>
-            <small id="farmTip">Clique na terra para plantar. Quando brilhar ✨, clique para colher.</small>
-          </div>
-        </div>
-      </div>
-    </div>
   </div></section>
 </div>
 
@@ -324,6 +365,7 @@ body { background: var(--papel); color: var(--carvao); font-family: var(--sans);
       <a class="mail" href="mailto:toria.contato@outlook.com">toria.contato@outlook.com ↗</a>
       <p class="redes"><a href="https://www.linkedin.com/in/rhayanne-victoria/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/rhay-pires" target="_blank" rel="noopener">GitHub ↗</a></p>
     </div>
+    <div class="ela"><span class="fala" aria-live="off">oi! tô te ouvindo</span><img src="img/ela-parada.webp" alt="Bonequinha da Rhayanne acenando" width="810" height="971"></div>
   </div>
 </section>
 <footer id="rodape"><span>© 2026 Rhayanne Pires · Todos os direitos reservados</span><a href="#">voltar ao topo ↑</a></footer>
@@ -353,7 +395,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const h = +t.slice(0, 2) + +t.slice(3, 5) / 60, dia = h >= 6 && h < 18;
     const f = dia ? (h - 6) / 12 : ((h + 6) % 24) / 12;               // 0 nascendo → 1 se pondo
     // fica sempre num canto de cima, nunca atrás do texto
-    return { dia, x: f < .5 ? .07 + f * .34 : .76 + (f - .5) * .34, y: innerWidth < 760 ? .21 : .2 - Math.sin(f * Math.PI) * .08 };
+    return { dia, x: f < .5 ? .07 + f * .34 : innerWidth < 760 ? .76 + (f - .5) * .34 : .85 + (f - .5) * .16, y: innerWidth < 760 ? .21 : .2 - Math.sin(f * Math.PI) * .08 };
   }
   let A = astro(); setInterval(() => { A = astro(); }, 30000);
   const P = new Uint8Array(512); for (let i = 0; i < 256; i++) P[i] = i;
@@ -454,7 +496,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const T = [
     [$('.free'), '<b></b>open for projects'],
     [nav[0], 'home'], [nav[1], 'work'], [nav[2], 'about'], [nav[3], 'contact'],
-    [capa[0], 'Tech,'], [capa[1], 'video editing'], [capa[2], 'and design.'],
+    [capa[0], 'Programmer,'], [capa[1], 'video editor'], [capa[2], 'and social media manager.'],
     [bl(0, 0), 'Projects'], [bl(0, 1), 'Lume, Inglês de Reunião and Kiki, as they are now (just in the new colors)'],
     [bl(1, 0), 'From zero in a month'], [bl(1, 1), 'the Instagram numbers and the 4 phones playing video'],
     [bl(2, 0), 'My story, on video'], [bl(2, 1), 'the video you made, front and center'],
@@ -467,7 +509,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fitaEn = (s) => s.replace(/disponível para projetos/gi, 'open for projects').replace(/edição de vídeo/gi, 'video editing').replace(/\bsites\b/gi, 'websites');
   const attrs = [[$('.nav'), 'aria-label', 'Sections'], [$('.anda'), 'aria-label', "Rhay's avatar walking"]]
     .filter(([el]) => el).map(([el, a, en]) => ({ el, a, en, pt: el.getAttribute(a) }));
-  const tituloPt = document.title, tituloEn = 'Rhayanne Pires · Tech, video editing and design';
+  const tituloPt = document.title, tituloEn = 'Rhayanne Pires · Programmer, video editor and social media manager';
   const btn = $('#lang');
 
   function aplica(l) {
@@ -491,6 +533,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 <script src="prototipo-computador.en.js"></script>
 <script src="en-portfolio.js"></script>
 <script src="portfolio.js"></script>
+<script src="jogo.js"></script>
+<script src="bonequinha.js"></script>
 <script src="i18n.js" data-pula=".top,.capa,.ribbon,#ceu,.nota" data-sem-cabeca></script>
 </body>
 </html>

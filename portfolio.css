@@ -117,6 +117,45 @@
 #resto .phone figcaption span { display: block; margin-top: 2px; }
 #resto .res .res__note { margin: 80px 0 0; text-align: center; font: 600 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 
+/* ---------- design: sala amarela, leque de cartas ---------- */
+#resto .dsg .big em { display: inline-block; }
+#resto .dsg { --q: 64px; position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(90deg, rgba(20,18,18,.04) 50%, transparent 0) 50% 0 / var(--q) var(--q), linear-gradient(rgba(20,18,18,.04) 50%, transparent 0) 50% 0 / var(--q) var(--q), #f8f3e9; }
+#resto .dsg .big em { color: var(--azul); }
+#resto .dsg > .wrap { position: relative; }
+#resto .ad { position: absolute; width: clamp(44px, 6vw, 92px); overflow: visible; fill: var(--azul); stroke: #fff; stroke-width: 9; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 7px 8px rgba(20,18,18,.2)); rotate: var(--g); animation: r-balanca 5s ease-in-out var(--at, 0s) infinite alternate; }
+#resto .ad1 { left: 7%; top: 9%; fill: var(--amarelo); --g: -14deg; }
+#resto .ad2 { right: 8%; top: 12%; --g: 12deg; --at: -2s; }
+#resto .ad3 { left: 17%; top: 25%; width: clamp(28px, 3.4vw, 50px); fill: var(--azul); --g: 6deg; --at: -3s; }
+#resto .ad4 { right: 6%; bottom: 8%; fill: var(--azul); --g: 16deg; --at: -1s; }
+#resto .ad5 { right: 19%; top: 27%; width: clamp(28px, 3.4vw, 50px); fill: var(--ink); --g: -8deg; --at: -4s; }
+#resto .ad6 { left: 6%; bottom: 7%; fill: var(--amarelo); --g: -12deg; --at: -2.5s; }
+@keyframes r-balanca { to { rotate: calc(var(--g) + 12deg); translate: 0 -8px; } }
+@keyframes r-flor { to { rotate: 360deg; } }
+#resto .dsg .big { margin-bottom: 18px; }
+#resto .band .dsg__lead { max-width: 36em; margin: 0 auto 28px; text-align: center; color: var(--ink); text-wrap: balance; }
+#resto .abas, #resto .passa { position: relative; z-index: 30; }
+#resto .abas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#resto .abas button { min-height: 46px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 16px/1 var(--sans); letter-spacing: -.02em; cursor: pointer; transition: background .25s, color .25s; }
+#resto .abas button:hover { background: var(--amarelo); }
+#resto .abas button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+#resto .roda { --w: clamp(218px, min(25vw, 38vh), 350px); position: relative; height: calc(var(--w) * 1.25 + 130px); margin-top: 26px; }
+#resto .roda::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--w) * 1.25 + 120px); aspect-ratio: 1; translate: -50% -50%; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cpath fill=%22%23fdd452%22 stroke=%22%23fdd452%22 stroke-width=%225%22 stroke-linejoin=%22round%22 d=%22M196.0 100.0L184.1 112.1L192.1 127.0L177.3 135.3L180.8 151.9L164.2 155.7L162.9 172.6L146.0 171.5L139.9 187.3L123.9 181.6L113.7 195.0L100.0 185.0L86.3 195.0L76.1 181.6L60.1 187.3L54.0 171.5L37.1 172.6L35.8 155.7L19.2 151.9L22.7 135.3L7.9 127.0L15.9 112.1L4.0 100.0L15.9 87.9L7.9 73.0L22.7 64.7L19.2 48.1L35.8 44.3L37.1 27.4L54.0 28.5L60.1 12.7L76.1 18.4L86.3 5.0L100.0 15.0L113.7 5.0L123.9 18.4L139.9 12.7L146.0 28.5L162.9 27.4L164.2 44.3L180.8 48.1L177.3 64.7L192.1 73.0L184.1 87.9z%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2280%22 fill=%22none%22 stroke=%22%23141212%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-dasharray=%224 5%22/%3E%3C/svg%3E") center / contain no-repeat; animation: r-flor 90s linear infinite; }
+#resto .leque { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; outline: none; user-select: none; }
+#resto .leque:active { cursor: grabbing; }
+#resto .leque[hidden] { display: none; }
+#resto .leque img { position: absolute; left: 50%; top: 50%; height: calc(var(--w) * 1.25); width: auto; border: 6px solid #fff; border-radius: 22px; box-shadow: 0 26px 44px -20px rgba(20,18,18,.6); transform-origin: 50% 120%;
+  transform: translate(-50%, -50%) translateX(calc(var(--d, 0) * var(--w) * .5)) rotate(calc(var(--d, 0) * 8deg)) scale(calc(1 - var(--ad, 0) * .07)); opacity: var(--o, 1); z-index: var(--z, 1); transition: transform .75s cubic-bezier(.2, 1.15, .35, 1), opacity .4s; }
+#resto .leque.fechado img { transform: translate(-50%, -30%) rotate(calc(var(--d, 0) * 1.5deg)) scale(.82); }
+#resto .leque:focus-visible img.vez { outline: 4px solid var(--choque); outline-offset: 3px; }
+#resto .passa { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 22px; }
+#resto .passa button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; font: 700 20px/1 var(--sans); cursor: pointer; transition: background .25s; }
+#resto .passa button:hover { background: var(--azul); }
+#resto .passa__n { min-width: 84px; text-align: center; font: 400 italic 30px/1 var(--serif); }
+#resto .passa__n b, #resto .passa__n i { font: inherit; }
+@media (max-width: 700px) { #resto .roda { --w: 60vw; height: calc(var(--w) * 1.25 + 90px); } #resto .abas { gap: 8px; } #resto .abas button { min-height: 44px; padding: 0 15px; font-size: 14px; } }
+@media (max-width: 700px) { #resto .dsg { --q: 44px; } #resto .ad1 { left: 4%; top: 2.5%; } #resto .ad2 { right: 4%; top: 3%; } #resto .ad3, #resto .ad5 { display: none; } #resto .ad4 { right: 5%; bottom: 4%; } #resto .ad6 { left: 5%; bottom: 4%; } }
+@media (prefers-reduced-motion: reduce) { #resto .leque img { transition: none; } #resto .ad, #resto .roda::before { animation: none; } }
+
 /* ---------- vídeo da história: sala rosa ---------- */
 #resto .hist { background: var(--rosa); }
 #resto .hist .big .s { color: #fff; }
@@ -135,7 +174,12 @@
 
 /* ---------- ferramentas: pílulas que caem e se arrumam ---------- */
 #resto .pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; min-height: 150px; align-content: flex-start; max-width: 1000px; margin: 0 auto; }
-#resto .st { font: 700 clamp(17px, 1.7vw, 24px) var(--sans); letter-spacing: -.02em; padding: 14px 26px; border-radius: 999px; white-space: nowrap; user-select: none; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(20,18,18,.12), 0 14px 26px -16px rgba(20,18,18,.4);
+#resto .pile { display: grid; gap: 26px; max-width: 1080px; }
+#resto .pile__g { display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: baseline; text-align: left; }
+#resto .pile__g h3 { margin: 0; font: 800 22px/1.15 var(--sans); letter-spacing: -.04em; }
+#resto .pile__g p { margin: 0; max-width: none; display: flex; flex-wrap: wrap; gap: 11px; }
+@media (max-width: 760px) { #resto .pile__g { grid-template-columns: 1fr; gap: 11px; } #resto .pile__g p { gap: 8px; } }
+#resto .st { font: 700 clamp(16px, 1.4vw, 20px) var(--sans); letter-spacing: -.02em; padding: 12px 22px; border-radius: 999px; white-space: nowrap; user-select: none; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(20,18,18,.12), 0 14px 26px -16px rgba(20,18,18,.4);
   transition: rotate .5s cubic-bezier(.3,1.6,.5,1), translate .3s; }
 #resto .st.c1 { background: var(--amarelo); box-shadow: 0 14px 26px -16px rgba(20,18,18,.4); }
 #resto .st.c2 { background: var(--ink); color: #fff; }
@@ -143,12 +187,12 @@
 #resto .st.c4 { background: var(--azul); color: #fff; }
 #resto .st:hover { rotate: -4deg !important; translate: 0 -6px; }
 .js #resto .pile .st { opacity: 0; }
-#resto .pile.is-in .st { animation: r-fall .9s cubic-bezier(.25, 1.35, .5, 1) var(--d) both; rotate: var(--r); }
-#resto .pile.is-tidy .st { rotate: 0deg; transition-delay: var(--d2); }
-@keyframes r-fall { 0% { opacity: 1; transform: translateY(-110vh) rotate(var(--r0)); } 100% { opacity: 1; transform: none; } }
+#resto .pile__g.is-in .st { animation: r-fall .9s cubic-bezier(.25, 1.35, .5, 1) var(--d) both; rotate: var(--r); }
+#resto .pile__g.is-tidy .st { rotate: 0deg; transition-delay: var(--d2); }
+@keyframes r-fall { 0% { opacity: 1; transform: translateY(-70vh) rotate(var(--r0)); } 100% { opacity: 1; transform: none; } }
 
 /* ---------- trajetória: sala amarela, linha que se desenha ---------- */
-#resto .traj { position: relative; height: 240svh; background: var(--papel); }
+#resto .traj { position: relative; height: 240svh; background: var(--amarelo); }
 #resto .mesa { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(22px, 4.5svh, 48px); padding: 70px 4vw 20px; box-sizing: border-box; }
 #resto .mesa .big { margin: 0; }
 #resto .fotos { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 1.4vw, 22px); width: min(1280px, 100%); }
@@ -212,11 +256,11 @@
 #resto .float { position: absolute; z-index: 5; font: 700 14px Tahoma, sans-serif; color: #b57900; text-shadow: 0 1px 0 #fff; pointer-events: none; animation: r-up 1s ease-out forwards; }
 @keyframes r-up { to { opacity: 0; translate: 0 -34px; } }
 #resto .farm small { display: block; margin-top: 8px; font-size: 12px; color: #244a10; background: rgba(255,255,255,.75); padding: 4px 6px; border-radius: 6px; }
-#resto .dial { position: absolute; inset: 0; z-index: 3; background: #ECE9D8; display: grid; place-content: center; text-align: center; gap: 12px; transition: opacity .5s; font-size: 16px; }
+#resto .dial { position: absolute; inset: 0; z-index: 3; background: #ECE9D8; display: grid; place-content: center; text-align: center; gap: 12px; transition: opacity .3s; font-size: 16px; }
 #resto .band .dial p { margin: 0; font: 700 18px Tahoma, Verdana, sans-serif; color: #222; }
 #resto .dial__bar { width: min(360px, 70vw); height: 22px; border: 2px solid #7a7a7a; background: #fff; padding: 2px; }
 #resto .dial__bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, #2aa63a 0 12px, transparent 12px 15px); }
-#resto .xp.is-on .dial__bar i { animation: r-dial 2.4s steps(14) forwards; }
+#resto .xp.is-on .dial__bar i { animation: r-dial 1s steps(14) forwards; }
 @keyframes r-dial { to { width: 100%; } }
 #resto .xp.is-done .dial { opacity: 0; pointer-events: none; }
 #resto .dial small { color: #777; }
@@ -285,3 +329,59 @@
   #resto .about h2 .wave, #resto .plot.ready, #resto .xp.is-on .dial__bar i, #resto .loves li:hover { animation: none; }
   #resto .loves li, #resto a.proj__img img, #resto .pill, #resto .phone, #resto .st { transition: none; }
 }
+
+/* ---------- as três partes: tecnologia, vídeo, social media ---------- */
+#resto .parte { display: grid; justify-items: center; text-align: center; margin-bottom: clamp(40px, 5vw, 68px); }
+#resto .parte .big { margin: 0; }
+#resto .parte__n { font: 400 italic clamp(34px, 3.4vw, 54px)/1 var(--serif); margin-bottom: 10px; }
+#resto .band .parte p { margin: 20px 0 0; max-width: 34em; text-wrap: balance; }
+#resto .dsg .parte { margin-bottom: 18px; }
+#resto .vid .parte p { color: rgba(255,255,255,.88); }
+#resto .vid .phones { max-width: 1080px; margin: 0 auto; }
+#resto .band .chama { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin: clamp(34px, 4vw, 56px) 0 0; text-align: center; color: var(--ink); }
+#resto .band.vid .chama { margin-top: clamp(80px, 8vw, 110px); color: #fff; }
+#resto .row2 .pill { grid-column: 3; justify-self: start; }
+#resto .proj, #resto .band { scroll-margin-top: 20px; }
+#resto article.proj[id] { scroll-margin-top: 100px; }
+@media (max-width: 900px) { #resto .row2 .pill { grid-column: 1; } }
+
+/* estúdios: ilustração no lugar do print */
+#resto .proj__arte { padding: 0; }
+#resto .proj__arte img { height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+#resto .vid .big em { color: var(--amarelo); }
+
+/* fundo dos carrosséis: preto com pontinhos (opção 1) */
+#resto .dsg{background:radial-gradient(rgba(255,255,255,.13) 2.5px,transparent 3px) 50% 0/34px 34px,#141212}
+#resto .dsg .big,#resto .dsg__lead,#resto .passa__n{color:#fff!important}#resto .dsg .big em{color:var(--amarelo)}#resto .abas button[aria-pressed=true]{background:var(--amarelo);color:#141212}#resto .passa button{background:#fff;color:#141212}#resto .ad5{fill:var(--rosa)}
+
+/* "Como tudo começou": verde, cor que nenhuma outra parte usa */
+#resto .traj { background: #35a06a; }
+#resto .traj .big { color: #fff; }
+
+/* "Me conta": bonequinha que segue o mouse (bonequinha.js) */
+.ela { position: absolute; z-index: 3; right: 3vw; bottom: 0; height: min(72svh, 48vw); aspect-ratio: 810/971; cursor: pointer; }
+.ela img, .ela canvas { display: block; width: 100%; height: 100%; }
+.fala { position: absolute; right: 59%; top: -8%; white-space: nowrap; padding: 14px 22px; border-radius: 26px 26px 6px 26px; background: #2437f5; color: #fff; font: 700 clamp(15px, 1.4vw, 22px) var(--sans); }
+@media (min-width: 761px) {
+  #ceu .title { width: 54vw; justify-self: start; margin-left: 5vw; text-align: left; }
+  #ceu .title h1 { font-size: clamp(46px, 6vw, 112px); }
+  #ceu .redes { justify-content: flex-start; margin-left: 0; }
+}
+@media (max-width: 760px) {
+  #ceu .sticky { align-items: start; padding-top: min(230px, 27svh); box-sizing: border-box; }
+  .ela { right: 50%; translate: 50% 0; height: max(110px, min(37svh, 73svh - 290px)); }
+  .fala { right: auto; left: 68%; top: -9%; font-size: 14px; padding: 9px 13px; border-radius: 20px 20px 20px 5px; }
+}
+
+/* ---------- vídeos que mais rodaram: continuação do "Do zero em 1 mês" ---------- */
+#resto .rodou { margin-top: clamp(80px, 9vw, 130px); scroll-margin-top: 110px; }
+#resto .rodou__t { margin: 0 0 clamp(32px, 4vw, 54px); text-align: center; font: 800 clamp(34px, 4.6vw, 68px)/1 var(--sans); letter-spacing: -.05em; color: #fff; }
+#resto .rodou__t em { font: 400 italic 1.1em/.8 var(--serif); letter-spacing: -.02em; color: var(--amarelo); }
+#resto .rodou .phones { max-width: 1080px; margin: 0 auto; }
+@media (max-width: 760px) { #resto .rodou { scroll-margin-top: 140px; } }
+
+/* etiqueta do tipo de projeto e o detalhe técnico */
+#resto #ferramentas { overflow-x: clip; }
+#resto .proj .proj__tipo { display: inline-block; margin: 0 0 12px; padding: 7px 13px; border-radius: 99px; background: var(--ink); color: #fff; font: 700 13px/1 var(--sans); letter-spacing: -.01em; }
+#resto .band .proj__tec { display: grid; gap: 4px; margin: 14px 0 0; padding-left: 14px; border-left: 4px solid var(--c); font: 500 15px/1.45 var(--sans); color: var(--ink); }
+#resto .proj__tec b { font-weight: 800; }

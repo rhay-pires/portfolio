@@ -1,6 +1,6 @@
 # Portfólio · Rhayanne Pires
 
-Tecnologia, edição de vídeo e design.
+Programadora, editora de vídeo e social media.
 
 **[Ver o site](https://rhay-pires.github.io/portfolio/)**
 

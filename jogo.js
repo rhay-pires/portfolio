@@ -92,6 +92,7 @@
     document.addEventListener('visibilitychange', acerta); mostra();
     return { acerta, fx: (k2) => { if (quer && c && c.state === 'running') FX[k2](); } };
   })();
+  const dicaE = $('.jogo__dica'); let dicaA = false, xAntes;
   function mede() {
     larg = tela.clientWidth; alt = tela.clientHeight; cel = larg / alt < .8; U = alt / 100; VW = larg / U; esc = cel ? .84 : 1; tela.style.setProperty('--arc', cel ? .68 : 1);
     tela.style.setProperty('--u', U + 'px'); tela.style.setProperty('--esc', esc); sec.style.height = alt + (TOTAL - INI) * U / RITMO + 'px';
@@ -142,7 +143,9 @@
     elas.forEach((b, i) => { const vai = i === idade && andando; if (b.v) { if (vai) { b.v.playbackRate = lim(v / 26, .8, 2.2); if (b.v.paused) b.v.play().catch(() => {}); } else if (!b.v.paused) b.v.pause(); } else if (b.m) { b.m.hidden = !vai; b.p.hidden = vai; } });
     sombra.style.opacity = voando || entra > .6 ? 0 : 1 - lim((y - piso) / 40) * .75; sombra.style.transform = `translateY(${-(piso + sob) * U}px) scale(${tam})`;
     // estrelas
-    const H = a.h * esc * tamanho, yy = y + (voando ? alto + assento : 0); if (!entrando) estr.forEach((s, n) => { if (!pegas.has(n) && Math.abs(s.x - x) < 9 && s.y + 5 > yy && s.y < yy + H) { pegas.add(n); som.fx('estrela'); s.e.classList.add('foi'); conta.textContent = pegas.size + '/' + estr.length; hud.classList.remove('pop'); void hud.offsetWidth; hud.classList.add('pop'); } });
+    const H = a.h * esc * tamanho, yy = y + (voando ? alto + assento : 0); xAntes = xAntes ?? x; const xa = Math.min(xAntes, x) - 10, xb = Math.max(xAntes, x) + 10, folga = ar ? 9 : 2; xAntes = x; let dica = false;
+    if (!entrando) estr.forEach((s, n) => { if (!pegas.has(n) && !voando && s.x > x - 9 && s.x < x + 26 && s.y > yy + H) dica = true; if (!pegas.has(n) && s.x > xa && s.x < xb && s.y + 5 > yy && s.y < yy + H + folga) { pegas.add(n); som.fx('estrela'); s.e.classList.add('foi'); conta.textContent = pegas.size + '/' + estr.length; hud.classList.remove('pop'); void hud.offsetWidth; hud.classList.add('pop'); } });
+    if (dica !== dicaA) { dicaA = dica; dicaE.classList.toggle('pule', dica); escreveDica(); }
     h2.style.opacity = lim(1 - (pos - INI - 8) / 22); h2.style.transform = `translate(-50%,${-lim((pos - INI) / 30) * 9 * U}px)`;
     // três falas por fase, na ordem; cada uma fica um tempinho mesmo se a pessoa correr
     desde += dt; const [fa, fb] = FALA[f]; let quer = voando || entrando || x < fa || x > fb ? -1 : f * 3 + Math.min(2, Math.floor((x - fa) / (fb - fa) * 3));
@@ -157,9 +160,11 @@
   // o balão de fala abraça o texto
   const abraca = () => falas.forEach((p) => { p.style.width = ''; const g = document.createRange(); g.selectNodeContents(p.firstElementChild); const w = g.getBoundingClientRect().width / (p.getBoundingClientRect().width / p.offsetWidth || 1); if (w) p.style.width = Math.ceil(w) + 46 + 'px'; });
   const escrevePlaca = () => { placa.innerHTML = `<b>${t('Fase')} ${faseAtual + 1}</b> ${t(NOMES[Math.max(0, faseAtual)])}`; };
-  const escreveFim = () => { recado.textContent = pegas.size === estr.length ? t('Você pegou todas as estrelas!') : t('Faltou estrela? Volta lá e pula mais.'); };
+  const escreveDica = () => { dicaE.firstElementChild.textContent = t(dicaA ? 'Pula pra pegar!' : 'Role para andar'); };
+  // no fim, conta em quais fases ficou estrela
+  const escreveFim = () => { const f = [...new Set(ESTRELAS.filter((_, n) => !pegas.has(n)).map((s) => s[0] + 1))]; recado.textContent = f.length ? `${t(f.length > 1 ? 'Faltou estrela nas fases' : 'Faltou estrela na fase')} ${new Intl.ListFormat(document.documentElement.lang.startsWith('en') ? 'en' : 'pt-BR').format(f.map(String))}.` : t('Você pegou todas as estrelas!'); };
   const liga = () => { if (perto && !quadro) { antes = performance.now(); quadro = requestAnimationFrame(passo); } };
-  const traduz = () => { sec.querySelectorAll('[data-s]').forEach((e) => { e.textContent = t(e.dataset.s); }); sec.querySelectorAll('[data-n]').forEach((e) => { e.textContent = t('Fase') + ' ' + (+e.dataset.n + 1); }); if (faseAtual >= 0) escrevePlaca(); escreveFim(); abraca(); };
+  const traduz = () => { sec.querySelectorAll('[data-s]').forEach((e) => { e.textContent = t(e.dataset.s); }); sec.querySelectorAll('[data-n]').forEach((e) => { e.textContent = t('Fase') + ' ' + (+e.dataset.n + 1); }); if (faseAtual >= 0) escrevePlaca(); escreveFim(); escreveDica(); abraca(); };
   mede(); conta.textContent = '0/' + estr.length; let l0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== l0 || innerWidth > 760) { l0 = innerWidth; mede(); abraca(); } });
   new MutationObserver(() => setTimeout(traduz, 60)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); addEventListener('idioma', traduz); traduz(); document.fonts?.ready.then(abraca);
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { carrega(); o.disconnect(); } }, { rootMargin: '1400px' }).observe(sec);

@@ -143,3 +143,8 @@
 @media (min-aspect-ratio: 9/5) { .on h2 { left: 40%; } }
 
 @keyframes brota { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* estrela alta por perto: o botão chama */
+.pule .jogo__pular { animation: chama .5s ease-in-out infinite alternate; }
+@keyframes chama { to { scale: 1.12; box-shadow: 0 0 0 6px rgba(253,212,82,.4); } }
+@media (prefers-reduced-motion: reduce) { .pule .jogo__pular { animation: none; } }

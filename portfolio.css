@@ -385,6 +385,3 @@
 #resto .proj .proj__tipo { display: inline-block; margin: 0 0 12px; padding: 7px 13px; border-radius: 99px; background: var(--ink); color: #fff; font: 700 13px/1 var(--sans); letter-spacing: -.01em; }
 #resto .band .proj__tec { display: grid; gap: 4px; margin: 14px 0 0; padding-left: 14px; border-left: 4px solid var(--c); font: 500 15px/1.45 var(--sans); color: var(--ink); }
 #resto .proj__tec b { font-weight: 800; }
-
-/* vídeos numa parte só deles, depois dos carrosséis */
-#resto .res--videos .rodou { margin-top: 0; padding-top: 0; border-top: 0; }

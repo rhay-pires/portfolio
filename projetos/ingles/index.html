@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglês de Reunião · curso com Rafa Nunes</title>
+<link rel="icon" href="img/logo-mic.png">
+<meta name="description" content="Curso online de inglês para reuniões de trabalho com Rafa Nunes. Projeto fictício de portfólio.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@600&f[]=switzer@400,500&display=swap" rel="stylesheet">
+<style>
+/* INGLÊS DE REUNIÃO — página de venda de curso (projeto fictício de portfólio). Regras em .deslop/ */
+:root { --bg: #FBF7F1; --surface: #FFFFFF; --line: #E8E2EC; --line2: #DCD3FA; --text: #1A1433; --text2: #625C72; --a: #6B4BFF; --a2: #ECE6FF;
+  --hl: #FFE36A; --hlt: #1A1433;
+  --ok: #1F8A5B; --bad: #C8412F; --mid: #9A6A00;
+  --title: "General Sans", system-ui, sans-serif; --sans: "Switzer", system-ui, sans-serif; --pad: clamp(18px, 5vw, 72px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--title); font-weight: 600; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.4vw, 76px); line-height: 1; }
+h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.04; }
+h1 mark { background: var(--hl); color: var(--hlt); padding: 0 .12em .02em; margin-left: -.04em; border-radius: .14em; line-height: 1; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+.sec { padding: clamp(80px, 11vw, 140px) 0; }
+.muted { color: var(--text2); }
+.en { font-weight: 500; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: var(--a); color: #fff; text-decoration: none;
+  font-weight: 500; font-size: 16px; padding: 15px 26px; transition: background .2s, transform .2s; }
+.btn:hover { background-color: #5A3AEF; }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .5; cursor: default; }
+.link { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+
+/* topo */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); transition: background .3s, box-shadow .3s; }
+.top.is-solid { background: rgba(251,247,241,.94); box-shadow: 0 1px 0 var(--line); }
+.logo { font-family: var(--title); font-weight: 600; font-size: 19px; text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.logo img { width: 36px; height: auto; display: block; }
+.nav { display: flex; gap: 28px; margin-right: 28px; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--text2); }
+.nav a:hover { color: var(--text); }
+.top .btn { padding: 10px 18px; font-size: 15px; }
+.price { font-weight: 500; line-height: 1.2; }
+.price small { display: block; font-size: 13px; color: var(--text2); font-weight: 400; }
+
+/* capa: título no centro e a plataforma do curso aberta embaixo (funciona: mini-aula + exercício) */
+.hero { padding: 132px 0 0; text-align: center; overflow: hidden; }
+.badge { display: inline-flex; align-items: center; gap: 8px; background: var(--a2); color: var(--a); border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 14px; font-weight: 500; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: #23C16B; box-shadow: 0 0 0 4px rgba(35,193,107,.18); }
+.hero h1 { font-size: clamp(44px, 6.4vw, 92px); line-height: 1.1; max-width: 1100px; margin: 22px auto; }
+.hero__lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--text2); max-width: 36em; margin: 0 auto 30px; }
+.hero__acts { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.btn--ghost { background: #fff; color: var(--text); border: 1px solid var(--line); box-shadow: none; background-image: none; }
+.btn--ghost:hover { background-color: #fff; border-color: var(--a); }
+.btn--ghost span { width: 26px; height: 26px; border-radius: 50%; background: var(--a); display: grid; place-items: center; }
+.trust { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 26px; font-size: 14px; color: var(--text2); }
+.trust .faces { display: flex; }
+.trust .faces img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--bg); margin-left: -10px; object-fit: cover; }
+.trust .faces img:first-child { margin-left: 0; }
+.trust b { color: var(--text); font-weight: 500; }
+.stars { color: #F5A800; letter-spacing: 1px; }
+
+.app { position: relative; max-width: 1040px; margin: 56px auto 0; background: #fff; border-radius: 28px 28px 0 0; padding: 12px 12px 0; text-align: left; box-shadow: 0 0 0 1px var(--line2), 0 30px 80px -24px rgba(107,75,255,.4); }
+.app::before { content: ""; position: absolute; inset: -60px -10% auto; height: 380px; z-index: -1; background: radial-gradient(closest-side, rgba(107,75,255,.22), transparent); }
+.player { position: relative; border-radius: 18px 18px 0 0; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.player > img, .player > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; }
+.player__t { position: absolute; left: 14px; top: 14px; z-index: 1; color: #fff; font-size: 14px; background: rgba(0,0,0,.45); padding: 4px 11px; border-radius: 999px; }
+.player__cc { position: absolute; left: 50%; bottom: 76px; z-index: 1; transform: translateX(-50%); width: max-content; max-width: 88%; text-align: center; background: rgba(0,0,0,.72); color: #fff; padding: 9px 15px; border-radius: 10px; font-size: 16px; line-height: 1.35; }
+.player__cc small { display: block; font-size: 13px; opacity: .75; }
+.player__cc[hidden] { display: none; }
+.player__ctl { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 3; display: flex; align-items: center; gap: 14px; }
+.player__pp { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); display: grid; place-items: center; }
+.player__pp:hover { background: #fff; }
+.player__pp .pa { display: none; }
+.player.is-on .player__pp .pa { display: block; }
+.player.is-on .player__pp .pl { display: none; }
+.player__time { color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.player__bar { position: relative; flex: 1; height: 5px; border-radius: 9px; background: rgba(255,255,255,.3); overflow: hidden; }
+.player__bar i { display: block; height: 100%; width: 0; background: var(--hl); transition: width .3s linear; }
+.player__play { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(26,20,51,.25); border: 0; transition: background .2s; }
+.player__play:hover { background: rgba(26,20,51,.35); }
+.player__play span { width: 76px; height: 76px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.player.is-on .player__play, .player.is-paused .player__play { display: none; }
+
+/* reunião */
+.meet { background: var(--a2); padding: clamp(64px, 8vw, 110px) 0; display: flex; align-items: center; scroll-margin-top: 0; }
+.meet .wrap { width: 100%; }
+.meet__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+.meet__head p { margin: 10px 0 0; color: var(--text2); }
+.call { background: var(--surface); border: 1px solid var(--line2); border-radius: 24px; padding: 8px; }
+.call__bar { display: flex; align-items: center; gap: 16px; padding: 8px 10px 14px; font-size: 15px; }
+.call__bar b { font-weight: 500; }
+.call__step { margin-left: auto; color: var(--text2); font-variant-numeric: tabular-nums; }
+.sound { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; color: var(--text2); }
+.sound svg { width: 18px; height: 18px; }
+.sound[aria-pressed="true"] { color: var(--text); }
+.sound .off { display: none; }
+.sound[aria-pressed="false"] .on { display: none; }
+.sound[aria-pressed="false"] .off { display: inline; }
+
+.stage { display: grid; grid-template-columns: 1fr minmax(220px, 28%); gap: 8px; }
+.tile { position: relative; border-radius: 16px; overflow: hidden; background: #DDE1EA; box-shadow: 0 0 0 3px transparent; transition: box-shadow .2s; }
+.tile.is-talking { box-shadow: inset 0 0 0 3px var(--a); }
+.tile.is-talking::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--a); pointer-events: none; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile--mark { aspect-ratio: 16 / 9; }
+.tile--voce { display: grid; place-items: center; background: #2A2E37; }
+.av { width: clamp(44px, 38%, 116px); aspect-ratio: 1; border-radius: 50%; background: #4A505C; color: #C3C8D2; display: grid; place-items: center; }
+.av svg { width: 58%; height: 58%; }
+.av-b .tile--voce { background: #D5DCFF; }
+.av-b .av { background: var(--a); color: #fff; }
+.tile--voce.is-talking .av { animation: fala 1.1s ease-out infinite; }
+@keyframes fala { from { box-shadow: 0 0 0 0 rgba(107,75,255,.65); } to { box-shadow: 0 0 0 16px rgba(107,75,255,0); } }
+.tile__name { position: absolute; left: 10px; top: 10px; z-index: 2; background: rgba(21,23,28,.62); color: #fff; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+.cap { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(92%, 720px); z-index: 2; background: rgba(21,23,28,.8); color: #fff;
+  border-radius: 12px; padding: 12px 16px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.4; text-align: center; }
+.cap:empty { display: none; }
+.cap small { display: block; font-size: 12px; color: rgba(255,255,255,.7); margin-bottom: 2px; text-align: center; }
+.cap .w { opacity: 0; transition: opacity .12s; }
+.cap .w.is-on { opacity: 1; }
+.lobby { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; background: rgba(21,23,28,.45); color: #fff; padding: 20px; }
+.lobby p { margin: 0 0 18px; font-size: 18px; }
+.lobby[hidden] { display: none; }
+.lobby__ring { display: none; }
+.fx2 .lobby__wait { display: none; }
+.fx2 .lobby__ring { display: grid; justify-items: center; }
+.fx2 .lobby { background: rgba(21,23,28,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ring { position: relative; width: 96px; height: 96px; margin-bottom: 18px; }
+.ring img { width: 100%; height: 100%; border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
+.ring::before, .ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); animation: toca 1.8s ease-out infinite; }
+.ring::after { animation-delay: .9s; }
+@keyframes toca { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+.lobby__ring p { font-size: 20px; margin: 0 0 18px; }
+.lobby__ring b { font-weight: 500; }
+.lobby__ring small { display: block; font-size: 14px; color: rgba(255,255,255,.75); }
+
+.talk { padding: 22px 14px 14px; min-height: 236px; }
+.talk:empty { display: none; }
+.talk__q { font-size: 14px; color: var(--text2); margin: 0 0 12px; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 14px 18px; font-size: 17px; font-weight: 500; transition: border-color .15s, background .15s; }
+.opt:hover:not(:disabled) { border-color: var(--a); }
+.opt:disabled { cursor: default; color: var(--text2); }
+.opt.is-picked { background: var(--a2); border-color: var(--a); color: var(--text); }
+.rafa { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; margin-top: 16px; }
+.rafa img { width: 48px; height: 48px; border-radius: 50%; }
+.rafa p { margin: 0; }
+.rafa__who { font-size: 14px; color: var(--text2); margin-bottom: 2px !important; }
+.verdict { font-weight: 500; }
+.verdict--ok { color: var(--ok); } .verdict--mid { color: var(--mid); } .verdict--bad { color: var(--bad); }
+.talk__next { margin-top: 18px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.result h3 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 8px; }
+.recap { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 10px; }
+.recap li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; align-items: baseline; font-size: 16px; }
+.recap i { width: 10px; height: 10px; border-radius: 50%; display: block; transform: translateY(1px); }
+.recap small { display: block; color: var(--text2); font-size: 14px; }
+
+/* 2 · se ver no problema */
+.stuck h2 { max-width: 15em; }
+.scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.scene { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+.scene svg { width: 28px; height: 28px; color: var(--a); margin-bottom: 18px; }
+.scene p { margin: 0; font-size: 19px; line-height: 1.4; font-weight: 500; }
+.stuck__end { margin-top: 28px; font-size: 19px; color: var(--text2); max-width: 36em; }
+
+/* 4 · como funciona */
+.how h2 { margin-bottom: 40px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: passo; }
+.step { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+.step__n { width: 36px; height: 36px; border-radius: 50%; background: var(--a); color: #fff; display: grid; place-items: center; font-family: var(--title); font-weight: 600; margin-bottom: 18px; }
+.step h3 { font-size: 24px; margin-bottom: 8px; }
+.step p { margin: 0 0 20px; color: var(--text2); }
+.step__vis { background: var(--bg); border-radius: 14px; padding: 12px 14px; font-size: 14px; display: flex; gap: 12px; align-items: center; }
+.step__vis img { width: 36px; height: 36px; border-radius: 50%; }
+.step__vis small { display: block; color: var(--text2); font-size: 12px; }
+.step__vis b { font-weight: 500; }
+.wave { display: flex; gap: 3px; align-items: center; height: 28px; }
+.wave i { width: 3px; border-radius: 3px; background: var(--a); display: block; }
+
+/* 5 · resultado */
+.goal { display: flex; gap: 14px; align-items: center; margin-top: 28px; background: var(--hl); color: var(--hlt); border-radius: 18px; padding: 18px 22px; font-size: 18px; }
+.goal b { font-family: var(--title); font-weight: 600; font-size: 22px; white-space: nowrap; }
+
+/* 6 · quem é o Rafa */
+.bio .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.bio__vis { position: relative; height: 520px; }
+.bio__vis::before { content: ""; position: absolute; inset: auto 0 0; height: 80%; border-radius: 32px; background: var(--a); }
+.bio__vis::after { content: ""; position: absolute; width: 52%; aspect-ratio: 1; border-radius: 50%; right: 4%; top: 4%; background: var(--hl); }
+.bio__vis img { position: absolute; z-index: 1; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none; }
+.bio__vis::before, .bio__vis::after { z-index: 0; }
+.bio p { font-size: 19px; color: var(--text2); }
+.bio__stats { display: flex; gap: 40px; margin-top: 28px; flex-wrap: wrap; }
+.bio__stats p { color: var(--text); }
+.bio__stats b { display: block; font-family: var(--title); font-size: 36px; line-height: 1.1; letter-spacing: -.02em; }
+.bio__stats span { color: var(--text2); font-size: 15px; }
+
+/* 8 · para quem é */
+.fit .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.fit__col { border-radius: 24px; padding: 28px; }
+.fit__col--sim { background: var(--surface); border: 1px solid var(--line); }
+.fit__col--nao { background: transparent; border: 1px dashed #CFC6DD; }
+.fit__col h3 { font-size: 22px; margin-bottom: 14px; }
+.fit__col ul { list-style: none; margin: 0; padding: 0; }
+.fit__col li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 9px 0; font-size: 17px; }
+.fit__col svg { width: 20px; height: 20px; margin-top: 3px; }
+.fit__col--sim svg { color: var(--ok); }
+.fit__col--nao svg { color: var(--text2); }
+.fit__col--nao li { color: var(--text2); }
+
+/* 11 · chamada final */
+.final__box { background: var(--a); color: #fff; border-radius: 32px; padding: clamp(40px, 6vw, 80px); text-align: center; position: relative; overflow: hidden; }
+.final__box::before { content: ""; position: absolute; width: 380px; aspect-ratio: 1; border-radius: 50%; background: var(--hl); opacity: .95; right: -140px; bottom: -200px; }
+.final__box > * { position: relative; }
+.final__box h2 { max-width: 15em; margin: 0 auto 30px; }
+.final__acts { display: flex; justify-content: center; gap: 22px; align-items: center; flex-wrap: wrap; }
+.final__box .btn { background: var(--hl); color: var(--hlt); }
+.final__box .btn:hover { background-color: #FFD93D; }
+.final__box .link { color: #fff; }
+
+/* 5 · o que você treina: abas com a aula por dentro */
+.treina__sub { color: var(--text2); font-size: 19px; margin: 12px 0 32px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tabs button { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+.tabs button:hover { border-color: var(--a); }
+.tabs button[aria-selected="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+.tpanel { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; }
+.tpanel[hidden] { display: none; }
+.lessons { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 22px; }
+.lessons small { color: var(--text2); }
+.lessons h3 { font-size: 24px; margin: 2px 0 14px; }
+.lessons ol { list-style: none; margin: 0; padding: 0; }
+.lessons li { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 12px 6px; border-top: 1px solid var(--line); }
+.lessons li i { width: 26px; height: 26px; border-radius: 50%; background: var(--a2); color: var(--a); display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 600; }
+.lessons li em { font-style: normal; color: var(--text2); font-size: 14px; font-variant-numeric: tabular-nums; }
+.scene2 { border-radius: 26px; background: var(--a); padding: 22px; color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.scene2::before { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: var(--hl); right: -100px; top: -120px; }
+.scene2 > * { position: relative; }
+.scene2 > p { margin: 14px 0 0; font-size: 15px; opacity: .9; }
+.mock { background: #fff; color: var(--text); border-radius: 18px; overflow: hidden; flex: 1; }
+.mock--call { position: relative; }
+.mock--call img { width: 100%; height: 240px; object-fit: cover; object-position: 50% 30%; display: block; }
+.mock--call .cc2 { position: absolute; left: 14px; right: 14px; top: 190px; background: rgba(0,0,0,.66); color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.ans { padding: 14px 16px; display: grid; gap: 8px; }
+.ans span { border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font-weight: 500; font-size: 15px; }
+.ans span.ok { border-color: var(--a); background: var(--a2); }
+.mail { padding: 18px 20px; font-size: 15px; }
+.mail__h { display: grid; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--text2); }
+.mail__h b { color: var(--text); font-weight: 500; }
+.mail__b { padding-top: 14px; line-height: 1.6; }
+.mail__b mark { background: var(--hl); color: var(--hlt); border-radius: 4px; padding: 0 3px; }
+.mail__tip { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.mail__tip span { font-size: 13px; background: var(--a2); color: var(--a); border-radius: 999px; padding: 4px 10px; }
+.intv { padding: 20px; display: grid; gap: 12px; font-size: 15px; }
+.intv__q { background: var(--bg); border-radius: 16px 16px 16px 6px; padding: 12px 14px; font-weight: 500; }
+.intv__q small { display: block; color: var(--text2); font-weight: 400; font-size: 12px; }
+.intv__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.intv__steps div { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.intv__steps b { display: block; color: var(--a); font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.slide { padding: 18px; display: grid; gap: 12px; }
+.slide__s { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.slide__s b { font-family: var(--title); font-size: 20px; display: block; margin-bottom: 12px; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 90px; }
+.bars i { flex: 1; background: var(--a2); border-radius: 6px 6px 0 0; }
+.bars i:last-child { background: var(--a); }
+.slide__q { background: var(--bg); border-radius: 16px 16px 6px 16px; padding: 12px 14px; font-weight: 500; font-size: 15px; }
+.slide__q small { display: block; color: var(--text2); font-weight: 400; font-size: 12px; }
+
+
+/* alunos */
+.students__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.rating { font-size: 15px; color: var(--text2); margin: 0; }
+.rating b { font-family: var(--title); font-size: 40px; color: var(--text); font-weight: 600; margin-right: 6px; }
+.vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.vid { position: relative; margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: #2A2E37; }
+.vid img { width: 100%; height: 100%; object-fit: cover; }
+.vid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 42%, rgba(18,12,36,.72) 100%); }
+.vid__tag { position: absolute; z-index: 1; left: 16px; top: 16px; background: var(--a); color: #fff; font-weight: 500; font-size: 14px; padding: 5px 12px; border-radius: 8px; transform: rotate(-3deg); }
+.vid__tag small { opacity: .8; font-weight: 400; font-size: 13px; }
+.vid blockquote { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 20px; margin: 0; color: #fff; font-size: 19px; line-height: 1.35; font-weight: 500; }
+.vid blockquote small { display: block; font-size: 14px; opacity: .82; font-weight: 400; margin-top: 8px; }
+
+/* oferta */
+.offer { background: var(--a2); }
+.offer .wrap { display: grid; grid-template-columns: 1fr 420px; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.offer h3 { font-size: 20px; margin: 32px 0 4px; }
+.incl { list-style: none; padding: 0; margin: 20px 0 0; }
+.incl li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line2); }
+.incl svg { width: 20px; height: 20px; color: var(--a); margin-top: 4px; }
+.buy { background: var(--surface); border-radius: 24px; padding: 32px; }
+.buy__from { color: var(--text2); font-size: 15px; }
+.buy__from s { margin-left: 4px; }
+.buy__big { font-family: var(--title); font-size: 52px; line-height: 1; letter-spacing: -.02em; margin: 6px 0 6px; }
+.buy .btn { width: 100%; margin: 24px 0 16px; }
+.buy p { font-size: 15px; color: var(--text2); margin: 0; }
+.guar { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.guar span { width: 44px; height: 44px; border-radius: 50%; background: var(--a2); color: var(--a); display: grid; place-items: center; font-family: var(--title); font-weight: 600; }
+.guar b { display: block; color: var(--text); font-weight: 500; }
+.incl .bonus { color: var(--a); font-weight: 500; }
+
+/* perguntas */
+.faq .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 20px 36px 20px 0; position: relative; font-size: 19px; font-weight: 500; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; border-right: 1.75px solid; border-bottom: 1.75px solid; transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+details p { color: var(--text2); padding-right: 36px; }
+
+footer { padding: 40px 0 120px; font-size: 14px; color: var(--text2); border-top: 1px solid var(--line); }
+
+/* barra do celular */
+.bar { display: none; }
+
+/* compra simulada */
+.co { position: fixed; inset: 0; z-index: 40; visibility: hidden; transition: visibility 0s .4s; }
+.co.is-open { visibility: visible; transition: none; }
+.co__bg { position: absolute; inset: 0; background: rgba(21,23,28,.4); opacity: 0; transition: opacity .3s; }
+.co.is-open .co__bg { opacity: 1; }
+.co__panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: var(--surface); display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); box-shadow: -12px 0 40px rgba(21,23,28,.12); }
+.co.is-open .co__panel { transform: none; }
+.co__top { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.co__top button { background: none; border: 0; font-size: 26px; line-height: 1; padding: 0 4px; }
+.co__back { background: none; border: 0; padding: 0 8px 0 0; font-size: 18px; }
+.co__body { flex: 1; overflow: auto; padding: 22px 24px; }
+.co__foot { padding: 18px 24px 24px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.co__foot .btn { width: 100%; }
+.co__sum { display: flex; justify-content: space-between; align-items: baseline; }
+.co__sum b { font-size: 20px; font-weight: 500; }
+.prod { display: flex; gap: 14px; align-items: center; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.prod img { width: 52px; height: 52px; border-radius: 50%; }
+.prod small { display: block; font-weight: 400; color: var(--text2); font-size: 14px; }
+.field { display: block; margin-bottom: 12px; }
+.field span { display: block; font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+.field input, .field select { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 12px 14px; font: 16px var(--sans); color: var(--text); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--a); }
+.field input[readonly] { color: var(--text2); }
+.field small { display: none; font-size: 13px; color: var(--bad); margin-top: 4px; }
+.field.is-err input { border-color: var(--bad); }
+.field.is-err small { display: block; }
+.fill { background: none; border: 0; padding: 0; font-size: 14px; color: var(--text2); border-bottom: 1px solid currentColor; margin-bottom: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--a); background: var(--a2); }
+.choice input { accent-color: var(--a); margin-top: 5px; }
+.choice small { display: block; color: var(--text2); font-size: 14px; }
+.pix { display: grid; justify-items: center; gap: 12px; margin-top: 8px; }
+.pix svg { width: 170px; height: 170px; background: #fff; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.copy { display: flex; gap: 8px; width: 100%; }
+.copy input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text2); padding: 10px 12px; font: 12px var(--sans); }
+.copy button { border: 1px solid var(--text); background: none; border-radius: 999px; padding: 0 16px; font-size: 14px; }
+.note { font-size: 13px; color: var(--text2); margin-top: 14px; }
+.done h3 { font-size: 30px; margin: 6px 0 14px; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .stuck .wrap, .offer .wrap, .faq .wrap { grid-template-columns: 1fr; }
+  .nav { display: none; }
+  .scenes, .steps, .fit .grid, .bio .wrap { grid-template-columns: 1fr; }
+  .bio__vis { height: 400px; }
+  .goal { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .tpanel { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(var(--pad) * -1); padding-right: var(--pad); }
+  .tabs button { white-space: nowrap; }
+  .intv__steps { grid-template-columns: 1fr; }
+  .final__box::before { width: 150px; right: -80px; bottom: auto; top: -90px; }
+  .final__acts { flex-direction: column; gap: 16px; }
+  .hero { padding-top: 96px; }
+  .app { padding: 8px 8px 0; margin-top: 40px; border-radius: 22px 22px 0 0; }
+  .player { aspect-ratio: 4 / 5; }
+  .player > img, .player > video { object-position: 50% 30%; }
+  .player__cc { font-size: 15px; bottom: 70px; }
+  .vids { grid-template-columns: 82%; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .vid { scroll-snap-align: start; }
+  .hero { padding-top: 76px; }
+  .stage { display: block; position: relative; }
+  .tile--mark { aspect-ratio: 4 / 5; }
+  .tile--mark img { object-position: 46% 50%; }
+  .tile--voce { position: absolute; z-index: 4; top: 10px; right: 10px; width: 30%; aspect-ratio: 3 / 4; box-shadow: 0 0 0 2px #fff; }
+  .tile--voce.is-talking { box-shadow: 0 0 0 3px var(--a); }
+  .tile--voce .tile__name { font-size: 11px; left: 6px; top: auto; bottom: 6px; padding: 2px 8px; }
+  .call__bar { gap: 10px; white-space: nowrap; }
+  .call__bar .muted, .sound span { display: none !important; }
+  .sound { padding: 7px; }
+  .sit { grid-template-columns: 40px 1fr; }
+  .sit q { font-size: 18px; }
+  .sit__q, .sit > q { grid-column: 2; }
+  .bar { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 8px 8px 20px; box-shadow: 0 8px 24px rgba(21,23,28,.1); transform: translateY(150%); transition: transform .3s; }
+  .bar.is-on { transform: none; }
+  .bar .btn { padding: 11px 18px; font-size: 15px; }
+  .top .btn { padding: 9px 14px; font-size: 14px; }
+}
+/* acabamento leve (escolhido 2026-11-24) — luz vem de cima */
+.call { box-shadow: 0 1px 2px rgba(107,75,255,.06), 0 18px 40px -18px rgba(107,75,255,.28); border-color: var(--line2); }
+.btn { background-image: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)); box-shadow: inset 0 -1px 0 rgba(0,0,0,.12); }
+.buy { box-shadow: 0 18px 40px -20px rgba(107,75,255,.3); }
+
+/* ===== MOVIMENTO (cada um responde a algo: abrir, rolar, tocar, clicar) ===== */
+/* 1 · capa que se monta */
+.hero h1 mark { background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 0 / 0% 100%; animation: pinta .8s .45s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes pinta { to { background-size: 100% 100%; } }
+.hero .badge, .hero h1, .hero__lead, .hero__acts, .trust { animation: sobe .7s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 { animation-delay: .08s; } .hero__lead { animation-delay: .18s; } .hero__acts { animation-delay: .26s; } .trust { animation-delay: .34s; }
+.app { animation: sobe 1s .45s cubic-bezier(.2,.8,.2,1) both; scale: var(--zoom, .94); transition: scale .1s linear; transform-origin: 50% 0; }
+@keyframes sobe { from { opacity: 0; translate: 0 28px; } }
+/* 2 · ondas da voz + legenda palavra a palavra */
+.vu { display: flex; align-items: center; gap: 2px; height: 22px; width: 56px; flex: none; opacity: 0; transition: opacity .25s; }
+.player.is-on .vu { opacity: 1; }
+.vu i { flex: 1; height: 100%; border-radius: 2px; background: var(--hl); transform-origin: 50% 50%; transform: scaleY(.12); transition: transform .06s linear; }
+.player__cc .w { opacity: .35; transition: opacity .15s, color .15s; }
+.player__cc .w.on { opacity: 1; }
+.player__cc .w.now { color: var(--hl); }
+/* 3 · entrar na reunião */
+.lobby__conn { display: none; justify-items: center; gap: 14px; }
+.lobby.is-conn .lobby__wait { display: none; }
+.lobby.is-conn .lobby__conn { display: grid; }
+.lobby__conn p { margin: 0; font-size: 17px; }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: pula 1s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes pula { 0%, 100% { opacity: .3; translate: 0 0; } 40% { opacity: 1; translate: 0 -6px; } }
+/* 4 · linha que liga os passos conforme a rolagem */
+.steps { position: relative; }
+.steps::before, .steps::after { content: ""; position: absolute; top: 42px; left: 42px; right: calc(33.333% - 52.67px); height: 2px; border-radius: 2px; background: var(--line2); z-index: 2; pointer-events: none; }
+.steps::after { background: var(--a); transform-origin: 0 50%; transform: scaleX(var(--linha, 0)); }
+.step { z-index: auto; }
+.step__n { position: relative; z-index: 3; background: #fff; color: var(--a); box-shadow: inset 0 0 0 2px var(--a); transition: background .3s, color .3s, transform .3s; }
+.step.is-lit .step__n { background: var(--a); color: #fff; transform: scale(1.12); }
+@media (max-width: 900px) { .steps::before, .steps::after { display: none; } .step__n { background: var(--a); color: #fff; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 mark { background-size: 100% 100%; }
+  .app { scale: 1; }
+  .step__n { background: var(--a); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero"><img src="img/logo-mic.png" alt="" width="36" height="31">Inglês de Reunião</a>
+  <nav class="nav" aria-label="Seções"><a href="#reuniao">Teste grátis</a><a href="#como-funciona">Como funciona</a><a href="#alunos">Alunos</a><a href="#oferta">Preço</a></nav>
+  <button class="btn" data-buy>Quero aprender</button>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <span class="badge"><i aria-hidden="true"></i>Turma aberta · acesso na hora</span>
+      <h1>Sua próxima reunião em inglês, <mark>sem travar</mark></h1>
+      <p class="hero__lead">48 aulas de 10 minutos com o Rafa Nunes, 40 reuniões de treino e correção das suas gravações toda semana.</p>
+      <div class="hero__acts">
+        <a class="btn" href="#reuniao">Fazer uma reunião de teste</a>
+        <button class="btn btn--ghost" data-aula><span><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg></span>Ver uma aula</button>
+      </div>
+      <p class="trust"><span class="faces"><img src="img/julia.webp" alt=""><img src="img/thiago.webp" alt=""><img src="img/regina.webp" alt=""></span><span><span class="stars" aria-hidden="true">★★★★★</span> <b>4,8</b> · 6.200 alunos</span></p>
+    </div>
+    <div class="wrap">
+      <div class="app" id="app">
+        <div class="player" id="player">
+          <video id="aulaVid" src="video/rafa-aula.mp4" poster="img/rafa-aula-poster.webp" playsinline preload="metadata" aria-label="Rafa Nunes dando a aula 3"></video>
+          <span class="player__t">Aula 3 · Discordar sem ser grosso</span>
+          <p class="player__cc" id="cc" aria-live="polite" hidden></p>
+          <button class="player__play" data-aula aria-label="Assistir à aula"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="var(--a)" aria-hidden="true" class="pl"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg></span></button>
+          <div class="player__ctl"><button class="player__pp" data-pp aria-label="Tocar ou pausar a aula"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1A1433" aria-hidden="true" class="pl"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#1A1433" aria-hidden="true" class="pa"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><span class="player__bar"><i id="pbar"></i></span><span class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="player__time" id="ptime">0:00 / 0:08</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec stuck">
+    <div class="wrap">
+      <h2>Você entende a reunião inteira. Quando a pergunta é para você, a frase não sai.</h2>
+      <div class="scenes">
+        <div class="scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.5 6.5H13a2.5 2.5 0 0 1 2.5 2.5v1l5-3v9"/><path d="M15.5 15.5V16a2 2 0 0 1-2 2H5.5a2.5 2.5 0 0 1-2.5-2.5V9a2.5 2.5 0 0 1 2.5-2.5"/></svg><p>A câmera desligada para ninguém te chamar</p></div>
+        <div class="scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><p>O e-mail reescrito cinco vezes antes de enviar</p></div>
+        <div class="scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/></svg><p>O “sorry, can you repeat?” pela terceira vez</p></div>
+      </div>
+      <p class="stuck__end">Quase sempre o problema está em como você aprendeu: inglês de prova, traduzindo palavra por palavra. Reunião pede frase pronta, que sai sem pensar.</p>
+    </div>
+  </section>
+
+  <section class="meet" id="reuniao" aria-label="Reunião de teste">
+    <div class="wrap">
+      <div class="meet__head">
+        <div>
+          <h2>Seu chefe te chamou</h2>
+          <p>Três perguntas em inglês. Escolha o que você responderia.</p>
+        </div>
+      </div>
+
+      <div class="call">
+        <div class="call__bar">
+          <b>Q3 review</b><span class="muted">Mark Davis, você</span>
+          <span class="call__step" id="step" aria-live="polite"></span>
+          <button class="sound" id="sound" aria-pressed="true" aria-label="Som das falas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 10l4 4M20 10l-4 4"/></svg>
+            <span class="on">Som</span><span class="off">Sem som</span>
+          </button>
+        </div>
+
+        <div class="stage">
+          <div class="tile tile--mark" id="tMark">
+            <img src="img/mark.webp" alt="Mark Davis, gerente, na câmera do escritório em Nova York" width="1400" height="787">
+            <span class="tile__name">Mark Davis</span>
+            <div class="cap" id="cap" aria-live="polite"></div>
+            <div class="lobby" id="lobby">
+              <div class="lobby__wait"><p>Mark está esperando na reunião</p><button class="btn" data-join>Entrar na reunião</button></div>
+              <div class="lobby__conn" aria-live="polite"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><p>Conectando à Q3 review…</p></div>
+              <div class="lobby__ring"><span class="ring"><img src="img/mark-rosto.webp" alt=""></span><p><b>Mark Davis</b> está te ligando<small>Q3 review</small></p><button class="btn" data-join>Atender</button></div>
+            </div>
+          </div>
+          <div class="tile tile--voce" id="tVoce" role="img" aria-label="Você, com a câmera desligada">
+            <span class="av"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.6" r="4.1"/><path d="M3.8 20.6c.4-4.3 3.9-7 8.2-7s7.8 2.7 8.2 7z"/></svg></span>
+            <span class="tile__name">Você</span>
+          </div>
+        </div>
+
+        <div class="talk" id="talk"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec how" id="como-funciona">
+    <div class="wrap">
+      <h2>Como o curso funciona</h2>
+      <div class="steps">
+        <div class="step"><span class="step__n">1</span><h3>Aprenda a frase</h3><p>Uma aula de 10 minutos por situação, com o Rafa explicando quando usar e como soa.</p>
+          <div class="step__vis"><img src="img/rafa-rosto.webp" alt=""><span><small>Aula 3 · 9 min</small><b>Discordar sem ser grosso</b></span></div></div>
+        <div class="step"><span class="step__n">2</span><h3>Treine na reunião</h3><p>Você responde ao chefe, como na reunião de cima, até a frase sair sem pensar.</p>
+          <div class="step__vis"><img src="img/mark-rosto.webp" alt=""><span><small>Mark</small><b class="en">“Can we push the deadline?”</b></span></div></div>
+        <div class="step"><span class="step__n">3</span><h3>Receba a correção</h3><p>Uma vez por semana você grava a resposta, e o Rafa devolve por áudio em até 48 horas.</p>
+          <div class="step__vis"><span class="wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:10px"></i></span><span><small>Sua gravação</small><b>Corrigida pelo Rafa</b></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="curso">
+    <div class="wrap">
+      <h2>O que você treina</h2>
+      <p class="treina__sub">Escolha uma situação e veja como é a aula por dentro.</p>
+      <div class="tabs" role="tablist" aria-label="Situações do curso"><button role="tab" id="tab-reunioes" aria-controls="tp-reunioes" aria-selected="true" tabindex="0">Reuniões</button><button role="tab" id="tab-emails" aria-controls="tp-emails" aria-selected="false" tabindex="-1">E-mails</button><button role="tab" id="tab-entrevistas" aria-controls="tp-entrevistas" aria-selected="false" tabindex="-1">Entrevistas</button><button role="tab" id="tab-apresentacoes" aria-controls="tp-apresentacoes" aria-selected="false" tabindex="-1">Apresentações</button></div>
+      <div class="tpanel" role="tabpanel" id="tp-reunioes" aria-labelledby="tab-reunioes">
+        <div class="lessons"><small>Parte 1 · 13 aulas</small><h3>Reuniões</h3><ol><li><i>1</i>Abrir a reunião e se apresentar<em>8 min</em></li><li><i>2</i>Dar status com números<em>10 min</em></li><li><i>3</i>Discordar sem ser grosso<em>9 min</em></li><li><i>4</i>Pedir mais prazo<em>10 min</em></li><li><i>5</i>Fechar com próximos passos<em>7 min</em></li></ol></div>
+        <div class="scene2">
+      <div class="mock mock--call"><img src="img/mark.webp" alt="Mark, o chefe, na videochamada"><span class="cc2">Mark: “Can we move the deadline up?”</span>
+        <div class="ans"><span>Is impossible.</span><span class="ok">That's tight, but doable if we drop one report.</span></div></div>
+      <p>Cada aula termina com uma reunião de treino como essa.</p>
+        </div>
+      </div>
+      <div class="tpanel" role="tabpanel" id="tp-emails" aria-labelledby="tab-emails" hidden>
+        <div class="lessons"><small>Parte 2 · 11 aulas</small><h3>E-mails</h3><ol><li><i>1</i>Cobrar uma resposta sem ser chato<em>8 min</em></li><li><i>2</i>Pedir desculpa pelo atraso<em>7 min</em></li><li><i>3</i>Confirmar o que foi combinado<em>9 min</em></li><li><i>4</i>Recusar um pedido com educação<em>10 min</em></li><li><i>5</i>Fechar o e-mail do jeito certo<em>6 min</em></li></ol></div>
+        <div class="scene2">
+      <div class="mock mail"><div class="mail__h"><span>Para: <b>Sarah Miller</b></span><span>Assunto: <b>Re: Q3 report</b></span></div>
+        <div class="mail__b">Hi Sarah,<br><mark>Just following up on my last email</mark> about the Q3 report. <mark>Could you let me know by Friday</mark> if the numbers look right?<br><br>Thanks,<br>Ana</div>
+        <div class="mail__tip"><span>Cobrança educada</span><span>Prazo claro</span><span>3 frases</span></div></div>
+      <p>Você escreve, compara com a versão do Rafa e guarda as frases.</p>
+        </div>
+      </div>
+      <div class="tpanel" role="tabpanel" id="tp-entrevistas" aria-labelledby="tab-entrevistas" hidden>
+        <div class="lessons"><small>Parte 3 · 12 aulas</small><h3>Entrevistas</h3><ol><li><i>1</i>Tell me about yourself<em>10 min</em></li><li><i>2</i>Contar um projeto que deu certo<em>9 min</em></li><li><i>3</i>Falar de um erro sem se queimar<em>10 min</em></li><li><i>4</i>Negociar salário<em>9 min</em></li><li><i>5</i>Fazer perguntas no final<em>6 min</em></li></ol></div>
+        <div class="scene2">
+      <div class="mock intv"><div class="intv__q"><small>Recrutadora</small>“Tell me about yourself.”</div>
+        <div class="intv__steps"><div><b>Agora</b>I'm a data analyst at…</div><div><b>Antes</b>Before that, I worked on…</div><div><b>Por que aqui</b>I'm excited about…</div></div>
+        <div class="intv__q" style="background:var(--a2)"><small>Você</small>“I'm a data analyst with five years of experience in…”</div></div>
+      <p>Uma estrutura em 3 partes para responder sem decorar texto.</p>
+        </div>
+      </div>
+      <div class="tpanel" role="tabpanel" id="tp-apresentacoes" aria-labelledby="tab-apresentacoes" hidden>
+        <div class="lessons"><small>Parte 4 · 12 aulas</small><h3>Apresentações</h3><ol><li><i>1</i>Abrir a apresentação<em>7 min</em></li><li><i>2</i>Passar de um slide para o outro<em>8 min</em></li><li><i>3</i>Explicar um gráfico<em>10 min</em></li><li><i>4</i>Responder pergunta que você não esperava<em>9 min</em></li><li><i>5</i>Encerrar e abrir para perguntas<em>7 min</em></li></ol></div>
+        <div class="scene2">
+      <div class="mock slide"><div class="slide__s"><b>Q3 Results</b><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:82%"></i></div></div>
+        <div class="slide__q"><small>Você, quando não sabe a resposta</small>“That's a great question. Let me get back to you on that.”</div></div>
+      <p>Frases para cada momento: abrir, explicar, responder e fechar.</p>
+        </div>
+      </div>
+      <p class="goal"><b>Em 30 dias</b><span>você abre a reunião, dá status com número e pede mais prazo sem travar.</span></p>
+    </div>
+  </section>
+
+  <section class="sec bio" style="padding-top:0" id="rafa">
+    <div class="wrap">
+      <div class="bio__vis"><img src="img/rafa-fone.webp" alt="Rafa Nunes com fone de ouvido e notebook" width="1000" height="1202"></div>
+      <div>
+        <h2>Quem é o Rafa</h2>
+        <p style="margin-top:20px">Rafa Nunes é de Curitiba. Chegou a Toronto em 2017 sem conseguir pedir um café em inglês. Seis anos depois, conduzia reuniões semanais com times de Nova York e Vancouver.</p>
+        <p>O curso é o que ele queria ter tido no primeiro mês: as frases que ninguém ensina na escola, treinadas até saírem sem pensar.</p>
+        <div class="bio__stats"><p style="margin:0"><b>6 anos</b><span>trabalhando em Toronto</span></p><p style="margin:0"><b>6.200</b><span>alunos</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="alunos">
+    <div class="wrap">
+      <div class="students__head">
+        <h2>Quem já fez</h2>
+        <p class="rating"><b>4,8</b>de 5, em 1.900 avaliações</p>
+      </div>
+      <div class="vids">
+        <figure class="vid"><img src="img/julia-g.webp" alt="Júlia Andrade" width="700" height="700"><span class="vid__tag">Júlia <small>| 22 · Belo Horizonte</small></span>
+          <blockquote>“Minha primeira entrevista de estágio foi toda em inglês. Eu passei.”<small>Estagiária de marketing numa startup de Lisboa.</small></blockquote></figure>
+        <figure class="vid"><img src="img/thiago-g.webp" alt="Thiago Ramos" width="700" height="700"><span class="vid__tag">Thiago <small>| 31 · Recife</small></span>
+          <blockquote>“Eu deixava a câmera desligada para ninguém me perguntar nada.”<small>Analista de dados. Hoje apresenta o relatório da semana para o time de Austin.</small></blockquote></figure>
+        <figure class="vid"><img src="img/regina-g.webp" alt="Regina Prado" width="700" height="700"><span class="vid__tag">Regina <small>| 54 · Porto Alegre</small></span>
+          <blockquote>“Achei que, aos 54, já tinha passado da hora. Não tinha.”<small>Coordenadora financeira. Hoje faz a reunião do mês com a matriz em Chicago.</small></blockquote></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec fit" style="padding-top:0">
+    <div class="wrap">
+      <h2>É para você?</h2>
+      <div class="grid">
+        <div class="fit__col fit__col--sim"><h3>É para você se</h3><ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Você lê inglês, mas trava para falar</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tem reunião, entrevista ou cliente de fora</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tem 10 minutos por dia, não 2 horas</span></li></ul></div>
+        <div class="fit__col fit__col--nao"><h3>Não é para você se</h3><ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>Está começando do zero absoluto</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>Quer gramática para prova, como TOEFL ou vestibular</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>Procura aula ao vivo em grupo</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec offer" id="oferta">
+    <div class="wrap">
+      <div>
+        <h2>Tudo o que você recebe</h2>
+        <ul class="incl">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>48 aulas de 10 minutos, em 4 partes: reuniões, e-mails, entrevistas e apresentações</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>40 reuniões de treino com áudio, como a do Mark</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Correção do Rafa por áudio toda semana, durante 12 semanas</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Acesso por 1 ano e certificado no fim</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="bonus">Bônus:</span> 200 frases prontas para e-mail, em PDF</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="bonus">Bônus:</span> simulado de entrevista de emprego em inglês</span></li>
+        </ul>
+      </div>
+      <div class="buy">
+        <span class="buy__from">De <s>R$ 597</s> por</span>
+        <div class="buy__big">12x R$ 39,70</div>
+        <span class="muted">ou R$ 397 à vista no Pix</span>
+        <button class="btn" data-buy>Quero aprender</button>
+        <div class="guar"><span>7</span><p><b>7 dias de garantia</b>Fez as aulas e não gostou? Devolvemos tudo, sem perguntas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq">
+    <div class="wrap">
+      <h2>Perguntas</h2>
+      <div>
+        <details><summary>Preciso ter qual nível?</summary><p>Básico. Se você lê um e-mail em inglês com ajuda do tradutor, já consegue acompanhar.</p></details>
+        <details><summary>Quanto tempo por dia?</summary><p>De 10 a 15 minutos: uma aula e uma reunião de treino. Dá para fazer no almoço.</p></details>
+        <details><summary>As aulas são ao vivo?</summary><p>Não. São gravadas e você assiste quando quiser. A correção do Rafa chega por áudio em até 48 horas.</p></details>
+        <details><summary>Tem certificado?</summary><p>Sim. Ao terminar as 4 partes, o certificado sai com as horas do curso, para você pôr no LinkedIn.</p></details>
+        <details><summary>Por quanto tempo tenho acesso?</summary><p>Por 1 ano a partir da compra. As correções semanais do Rafa valem pelas primeiras 12 semanas.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Peça o dinheiro de volta em até 7 dias depois da compra, sem precisar explicar.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec final" style="padding-top:0">
+    <div class="wrap">
+      <div class="final__box">
+        <h2>Sua próxima reunião já está na agenda. Chegue nela sabendo o que dizer.</h2>
+        <div class="final__acts"><button class="btn" data-buy>Quero aprender</button><a class="link" href="#reuniao">ou faça a reunião de teste</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Inglês de Reunião, Rafa Nunes e os alunos são fictícios: projeto de portfólio de <a href="../../index.html#trabalhos">Rhay Pires</a>. Fotos geradas com IA, compra simulada.</div></footer>
+
+<div class="bar" id="bar"><span class="price">12x R$ 39,70<small>ou R$ 397 no Pix</small></span><button class="btn" data-buy>Quero aprender</button></div>
+
+<div class="co" id="co" role="dialog" aria-modal="true" aria-label="Comprar o curso">
+  <div class="co__bg" data-close></div>
+  <div class="co__panel">
+    <div class="co__top"><span id="coTitle">Seus dados</span><button data-close aria-label="Fechar">×</button></div>
+    <div class="co__body" id="coBody"></div>
+    <div class="co__foot" id="coFoot"></div>
+  </div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- reunião de teste ----------
+// k: ok = soou natural, mid = deu para entender, bad = travou a conversa
+const Q = [
+  { mark: "Thanks for joining. Can you walk us through last quarter's numbers?",
+    opts: [
+      { t: "Yes, I can walk. The numbers are very good.", k: 'bad', re: "Uh… okay. Which numbers, exactly?",
+        rafa: "“Walk us through” quer dizer explicar passo a passo, não andar. E “very good” sem número não diz nada para o chefe." },
+      { t: "Sure. Revenue grew 12% and we closed three new clients. Let me share my screen.", k: 'ok', re: "Great, go ahead.",
+        rafa: "Respondeu, deu o número e já puxou o próximo passo. É assim que se abre uma reunião." },
+      { t: "Sorry, can you repeat, please?", k: 'mid', re: "Sure. Just a quick summary of the numbers.",
+        rafa: "Pedir para repetir é normal. Soa melhor assim: “Sorry, could you say that again?” E aí responda." },
+    ] },
+  { mark: "Looks good. What's holding up the launch on the client side?",
+    opts: [
+      { t: "I will verify and return to you.", k: 'mid', re: "So you'll get back to me? When?",
+        rafa: "É o português traduzido. Diga “I'll check and get back to you by tomorrow”, já com prazo." },
+      { t: "The client is a very difficult person.", k: 'bad', re: "Hm. Can you be more specific?",
+        rafa: "Reclamar do cliente sem dizer o que falta deixa o chefe sem saber o que fazer. Diga o que está travando." },
+      { t: "We're waiting on their legal team to sign off. It should be done by Friday.", k: 'ok', re: "Okay, Friday works.",
+        rafa: "“Waiting on” e “sign off” são frases de escritório. E você deu um prazo sem ninguém pedir." },
+    ] },
+  { mark: "One more thing. Can we move the deadline up to next Wednesday?",
+    opts: [
+      { t: "That's tight, but doable if we drop the second report. Would that work?", k: 'ok', re: "Yes, let's do that. Thanks!",
+        rafa: "Você não disse sim nem não: mostrou o custo e propôs uma troca. Isso é negociar sem brigar." },
+      { t: "Is impossible. I don't have time.", k: 'bad', re: "Okay… let's talk about this later.",
+        rafa: "Faltou o “it” (“It's impossible”) e soou seco. Melhor: “That's tight. What if we…?” e proponha algo." },
+      { t: "Yes, yes, no problem, of course.", k: 'mid', re: "Perfect, Wednesday then.",
+        rafa: "Dizer sim para tudo no nervoso é o jeito mais rápido de ganhar trabalho extra. Ganhe tempo: “Let me check and confirm by end of day.”" },
+    ] },
+];
+const BEST = Q.map((q) => q.opts.find((o) => o.k === 'ok').t);
+const VERDICT = { ok: 'Soou natural', mid: 'Deu para entender, mas soou traduzido', bad: 'Travou a conversa' };
+const COLOR = { ok: 'var(--ok)', mid: 'var(--mid)', bad: 'var(--bad)' };
+const tMark = $('#tMark'), tVoce = $('#tVoce'), cap = $('#cap'), talk = $('#talk'), stepEl = $('#step'), soundBtn = $('#sound');
+let qi = 0, picks = [], run = 0, sound = true;
+
+const synth = window.speechSynthesis;
+let voices = [];
+const loadVoices = () => (voices = synth ? synth.getVoices().filter((v) => /^en[-_]US/i.test(v.lang)) : []);
+loadVoices(); synth?.addEventListener?.('voiceschanged', loadVoices);
+function speak(text, who) {
+  if (!sound || !synth || reduce) return Promise.resolve();
+  synth.cancel();
+  return new Promise((done) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = .95;
+    const male = voices.find((v) => /david|guy|male|daniel|fred|alex/i.test(v.name)), female = voices.find((v) => /zira|aria|jenny|female|samantha|susan/i.test(v.name));
+    u.voice = (who === 'mark' ? male : female) || voices[0] || null;
+    if (who !== 'mark' && !female) u.pitch = 1.3;
+    u.onend = u.onerror = done;
+    setTimeout(done, text.split(' ').length * 650 + 2500);
+    synth.speak(u);
+  });
+}
+
+// fala: borda azul em quem fala + legenda palavra por palavra + voz
+async function say(who, text, id) {
+  const tile = who === 'mark' ? tMark : tVoce;
+  tMark.classList.toggle('is-talking', who === 'mark'); tVoce.classList.toggle('is-talking', who !== 'mark');
+  const words = text.split(' ');
+  cap.innerHTML = `<small>${who === 'mark' ? 'Mark' : 'Você'}</small>` + words.map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+  const spans = cap.querySelectorAll('.w'), voice = speak(text, who);
+  if (reduce) spans.forEach((s) => s.classList.add('is-on'));
+  else for (const s of spans) { if (id !== run) return; s.classList.add('is-on'); await wait(210); }
+  await voice; await wait(250);
+  if (id === run) tile.classList.remove('is-talking');
+}
+
+function ask() {
+  const id = ++run, q = Q[qi];
+  stepEl.textContent = `Pergunta ${qi + 1} de 3`;
+  talk.innerHTML = `<p class="talk__q">Mark está perguntando…</p>`;
+  say('mark', q.mark, id).then(() => {
+    if (id !== run) return;
+    talk.innerHTML = `<p class="talk__q">O que você responde?</p><div class="opts">${q.opts.map((o, i) => `<button class="opt en" data-opt="${i}">${esc(o.t)}</button>`).join('')}</div>`;
+    talk.querySelector('.opt').focus({ preventScroll: true });
+  });
+}
+
+async function pick(i) {
+  const id = ++run, q = Q[qi], o = q.opts[i];
+  picks[qi] = o;
+  talk.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; b.classList.toggle('is-picked', j === i); if (j !== i) b.hidden = true; });
+  await say('voce', o.t, id); if (id !== run) return;
+  await say('mark', o.re, id); if (id !== run) return;
+  const last = qi === Q.length - 1;
+  talk.insertAdjacentHTML('beforeend', `<div class="rafa"><img src="img/rafa-rosto.webp" alt=""><div>
+      <p class="rafa__who">Rafa comenta</p><p><span class="verdict verdict--${o.k}">${VERDICT[o.k]}.</span> ${esc(o.rafa)}</p></div></div>
+    <div class="talk__next"><button class="btn" data-next>${last ? 'Ver como foi' : 'Próxima pergunta'}</button></div>`);
+  talk.querySelector('[data-next]').focus({ preventScroll: true });
+}
+
+function result() {
+  run++;
+  const n = picks.filter((p) => p.k === 'ok').length;
+  stepEl.textContent = 'Reunião encerrada';
+  cap.innerHTML = ''; tMark.classList.remove('is-talking'); tVoce.classList.remove('is-talking');
+  const line = n === 3 ? 'Você já se vira bem. No curso, o mesmo treino vale para entrevista e apresentação.'
+    : n === 0 ? 'Acontece com quase todo mundo na primeira vez: você entende o chefe, mas a resposta sai traduzida. É isso que o curso treina.'
+    : 'Você entendeu o chefe, mas parte das respostas saiu traduzida do português. É isso que o curso treina.';
+  talk.innerHTML = `<div class="result"><h3>${n} de 3 respostas soaram naturais</h3><p class="muted" style="margin:0">${line}</p>
+    <ul class="recap">${picks.map((p, i) => `<li><i style="background:${COLOR[p.k]}"></i><span class="en">${esc(p.t)}${p.k === 'ok' ? '' : `<small>Melhor: ${esc(BEST[i])}</small>`}</span></li>`).join('')}</ul>
+    <div class="talk__next"><button class="btn" data-buy>Quero aprender</button><button class="link" data-again>Refazer a reunião</button></div></div>`;
+}
+
+async function start(e) {
+  stopAula();
+  const lb = $('#lobby'), primeira = !lb.hidden;
+  if (primeira && !reduce) { lb.classList.add('is-conn'); await wait(1300); }
+  lb.hidden = true; lb.classList.remove('is-conn');
+  if (primeira && !reduce) {
+    [tMark, tVoce].forEach((t, k) => t.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: k * 160, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+    await wait(500);
+  }
+  qi = 0; picks = []; ask();
+}
+document.querySelectorAll('[data-join]').forEach((b) => b.addEventListener('click', start));
+talk.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-opt]'); if (o && !o.disabled) pick(+o.dataset.opt);
+  if (e.target.closest('[data-next]')) { if (qi < Q.length - 1) { qi++; ask(); } else result(); }
+  if (e.target.closest('[data-again]')) { synth?.cancel(); start(); }
+});
+soundBtn.addEventListener('click', () => { sound = !sound; soundBtn.setAttribute('aria-pressed', sound); if (!sound) synth?.cancel(); });
+stepEl.textContent = '';
+
+// ---------- ouvir as frases das situações ----------
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  const on = b.classList.contains('is-on');
+  synth?.cancel(); document.querySelectorAll('.say.is-on').forEach((x) => x.classList.remove('is-on'));
+  if (on || !synth) return;
+  const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-US'; u.rate = .95;
+  u.voice = voices.find((v) => /david|guy|male|daniel|fred|alex/i.test(v.name)) || voices[0] || null;
+  u.onend = u.onerror = () => b.classList.remove('is-on');
+  b.classList.add('is-on'); synth.speak(u);
+});
+
+// ---------- capa: aula em vídeo (Flow) com legenda, play/pausa e barra ----------
+const pl = $('#player'), vid = $('#aulaVid'), cc = $('#cc');
+const LEG = [[0, "I see your point, but have we considered the deadline?", 'Entendo seu ponto, mas já pensamos no prazo?']];
+const PALAVRAS = [['I', 1.26], ['see', 1.46], ['your', 1.7], ['point,', 1.92], ['but', 3.13], ['have', 3.59], ['we', 3.8], ['considered', 4.0], ['the', 4.55], ['deadline?', 4.72]];
+const fmt = (t) => `0:${String(Math.floor(t)).padStart(2, '0')}`;
+function aulaUI() {
+  const d = vid.duration || 8, t = vid.currentTime;
+  $('#pbar').style.width = (t / d * 100) + '%';
+  $('#ptime').textContent = `${fmt(t)} / ${fmt(d)}`;
+  const l = [...LEG].reverse().find(([s]) => t >= s);
+  if (t > .2) {
+    if (cc.hidden || !cc.querySelector('.w')) { cc.hidden = false; cc.innerHTML = PALAVRAS.map(([w]) => `<span class="w">${esc(w)}</span>`).join(' ') + `<small>${esc(l ? l[2] : '')}</small>`; }
+    const ws = cc.querySelectorAll('.w'); let atual = -1;
+    PALAVRAS.forEach(([, ini], k) => { const on = t >= ini; ws[k].classList.toggle('on', on || reduce); if (on) atual = k; });
+    ws.forEach((w, k) => w.classList.toggle('now', k === atual && t < 5.4));
+  }
+}
+function playAula() { synth?.cancel(); if (vid.ended) vid.currentTime = 0; vid.muted = false; vid.play().catch(() => {}); }
+function stopAula() { vid.pause(); }
+let actx, analyser, freq;
+const vuBars = [...document.querySelectorAll('#vu i')];
+function vuLoop() {
+  if (!analyser || vid.paused) { vuBars.forEach((b) => (b.style.transform = 'scaleY(.12)')); return; }
+  analyser.getByteFrequencyData(freq);
+  vuBars.forEach((b, k) => { const v = freq[2 + k * 3] / 255; b.style.transform = `scaleY(${Math.max(.12, v).toFixed(2)})`; });
+  requestAnimationFrame(vuLoop);
+}
+vid.addEventListener('play', () => {
+  pl.classList.add('is-on'); pl.classList.remove('is-paused');
+  try {
+    if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); const src = actx.createMediaElementSource(vid); analyser = actx.createAnalyser(); analyser.fftSize = 64; freq = new Uint8Array(analyser.frequencyBinCount); src.connect(analyser); analyser.connect(actx.destination); }
+    actx.resume();
+  } catch (err) { /* sem analisador: as barras ficam paradas, o vídeo toca normal */ }
+  if (!reduce) requestAnimationFrame(vuLoop);
+});
+vid.addEventListener('pause', () => { pl.classList.remove('is-on'); if (!vid.ended) pl.classList.add('is-paused'); });
+vid.addEventListener('ended', () => { pl.classList.remove('is-paused'); cc.hidden = true; vid.currentTime = 0; aulaUI(); });
+vid.addEventListener('timeupdate', aulaUI);
+vid.addEventListener('loadedmetadata', aulaUI);
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.player__play, .hero__acts [data-aula]')) {
+    if (e.target.closest('.hero__acts')) $('#app').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    playAula();
+  }
+  if (e.target.closest('[data-pp]')) vid.paused ? playAula() : stopAula();
+});
+// sair da tela pausa a aula
+new IntersectionObserver(([en]) => { if (!en.isIntersecting) stopAula(); }, { threshold: .25 }).observe(pl);
+
+// ---------- o que você treina: abas (clique e setas do teclado) ----------
+const tabBtns = [...document.querySelectorAll('.tabs [role="tab"]')];
+function abrirAba(b) {
+  tabBtns.forEach((x) => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  if (reduce) return;
+  const pn = $('#' + b.getAttribute('aria-controls'));
+  pn.querySelector('.scene2').animate([{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  pn.querySelectorAll('.lessons li').forEach((li, k) => li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 40 * k, easing: 'ease-out', fill: 'backwards' }));
+}
+tabBtns.forEach((b, k) => {
+  b.addEventListener('click', () => abrirAba(b));
+  b.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    const n = tabBtns[(k + d + tabBtns.length) % tabBtns.length]; abrirAba(n); n.focus();
+  });
+});
+
+// ---------- rolagem: player cresce na capa e a linha liga os 3 passos ----------
+const app = $('#app'), steps = $('.steps'), stepEls = [...document.querySelectorAll('.step')];
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  if (reduce) return;
+  const vh = innerHeight;
+  const ra = app.getBoundingClientRect();
+  const z = Math.min(1, Math.max(0, (vh - ra.top) / (vh * .7)));
+  app.style.setProperty('--zoom', (.94 + .06 * z).toFixed(3));
+  const rs = steps.getBoundingClientRect();
+  const lp = Math.min(1, Math.max(0, (vh * .75 - rs.top) / (rs.height * .9)));
+  steps.style.setProperty('--linha', lp.toFixed(3));
+  stepEls.forEach((el, k) => el.classList.toggle('is-lit', lp >= k / 2 - .02));
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll); onScroll();
+
+// ---------- topo e barra do celular aparecem depois da capa ----------
+new IntersectionObserver(([en]) => { $('#top').classList.toggle('is-solid', !en.isIntersecting); $('#bar').classList.toggle('is-on', !en.isIntersecting); },
+  { rootMargin: '-80px 0px 0px 0px' }).observe($('#hero'));
+
+// ---------- compra simulada: nada é cobrado e nenhum dado sai do navegador ----------
+const co = $('#co');
+const TOTAL = 397, PARC = 39.7;
+const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR', v % 1 ? { minimumFractionDigits: 2 } : {});
+const me = { nome: '', email: '', cel: '' };
+let step = 'dados', pay = 'pix', ordem = null;
+const FIELDS = [
+  ['nome', 'Nome completo', 'text', '', (v) => v.trim().split(/\s+/).length >= 2, 'Escreva nome e sobrenome', 'name'],
+  ['email', 'E-mail (o acesso chega aqui)', 'email', 'você@email.com', (v) => /^\S+@\S+\.\S+$/.test(v), 'Confira o e-mail', 'email'],
+  ['cel', 'Celular', 'tel', '(11) 90000-0000', (v) => v.replace(/\D/g, '').length === 11, 'Celular com DDD, 11 números', 'tel'],
+];
+const maskCel = (d) => d.slice(0, 11).replace(/^(\d{0,2})(\d{0,5})(\d{0,4}).*/, (m, a, b, c) => (a ? `(${a}` : '') + (a.length === 2 ? ') ' : '') + b + (c ? '-' + c : ''));
+function fakeQR() {
+  let s = 4021, d = '';
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280, N = 25;
+  const fin = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].some(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!fin(x, y) && rnd() > .52) d += `M${x} ${y}h1v1h-1z`;
+  const box = (a, b) => `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`;
+  return `<svg viewBox="0 0 ${N} ${N}" role="img" aria-label="QR code de demonstração"><path fill="#15171C" fill-rule="evenodd" d="${box(0, 0)}${box(N - 7, 0)}${box(0, N - 7)}${d}"/></svg>`;
+}
+const PROD = `<div class="prod"><img src="img/rafa-rosto.webp" alt=""><div>Inglês de Reunião<small>Curso completo com Rafa Nunes · acesso por 1 ano</small></div></div>`;
+function render() {
+  const body = $('#coBody'), foot = $('#coFoot'), title = $('#coTitle');
+  if (step === 'dados') {
+    title.innerHTML = 'Seus dados';
+    body.innerHTML = PROD + `<form id="coForm" novalidate><button type="button" class="fill" data-fill>Só olhando? Preencher com dados de exemplo</button>
+      ${FIELDS.map(([k, l, t, ph, , err, ac]) => `<label class="field" data-f="${k}"><span>${l}</span><input name="${k}" type="${t}" value="${esc(me[k])}" placeholder="${ph}" autocomplete="${ac}" ${k === 'cel' ? 'inputmode="numeric"' : ''}><small>${err}</small></label>`).join('')}</form>`;
+    foot.innerHTML = `<div class="co__sum"><span class="muted">Total</span><b>12x ${brl(PARC)}</b></div><button class="btn" data-go="pagamento">Ir para o pagamento</button>`;
+  }
+  if (step === 'pagamento') {
+    title.innerHTML = `<button class="co__back" data-go="dados" aria-label="Voltar">←</button>Pagamento`;
+    body.innerHTML = PROD + `
+      <label class="choice"><input type="radio" name="pay" value="pix" ${pay === 'pix' ? 'checked' : ''}><span>Pix · ${brl(TOTAL)}<small>Acesso na hora</small></span></label>
+      <label class="choice"><input type="radio" name="pay" value="cartao" ${pay === 'cartao' ? 'checked' : ''}><span>Cartão de crédito<small>Até 12x de ${brl(PARC)}</small></span></label>
+      ${pay === 'pix' ? `<div class="pix">${fakeQR()}<div class="copy"><input readonly value="00020126580014BR.GOV.BCB.PIX0136ingles-de-reuniao-demo5204000053039865406397.005802BR6304A1F9" aria-label="Código Pix copia e cola"><button data-copy>Copiar</button></div></div>
+        <p class="note">Página de demonstração: o QR e o código não cobram nada.</p>`
+      : `<div style="margin-top:14px"><label class="field"><span>Número do cartão</span><input readonly value="4242 4242 4242 4242"></label>
+        <div class="two"><label class="field"><span>Validade</span><input readonly value="12/30"></label><label class="field"><span>CVV</span><input readonly value="123"></label></div>
+        <label class="field"><span>Parcelas</span><select id="parc">${[12, 6, 3, 1].map((p) => `<option value="${p}">${p}x de ${brl(Math.round(TOTAL * (p === 12 ? 1.2 : 1) / p * 100) / 100)}${p === 12 ? '' : ' sem juros'}</option>`).join('')}</select></label>
+        <p class="note">Página de demonstração: o cartão de teste já vem preenchido e nada é cobrado.</p></div>`}`;
+    foot.innerHTML = `<div class="co__sum"><span class="muted">Total</span><b>${pay === 'pix' ? brl(TOTAL) : '12x ' + brl(PARC)}</b></div><button class="btn" data-pay>${pay === 'pix' ? 'Já paguei' : 'Pagar'}</button>`;
+  }
+  if (step === 'ok') {
+    title.textContent = 'Compra confirmada';
+    body.innerHTML = `<div class="done"><span class="muted">Pedido ${ordem.id}</span><h3>Tudo certo, ${esc(ordem.nome.split(' ')[0])}</h3>
+      <p>Pago com ${ordem.pay}. Numa compra de verdade, o acesso chegaria em ${esc(ordem.email)} agora. Comece pela parte 1, Reuniões: a primeira aula tem 9 minutos.</p>
+      <p class="note">Página de demonstração: nada foi cobrado e nenhum e-mail foi enviado.</p></div>`;
+    foot.innerHTML = `<button class="btn" data-close>Voltar para a página</button>`;
+  }
+}
+function valid() {
+  let first = null;
+  FIELDS.forEach(([k, , , , ok]) => { const f = $(`[data-f="${k}"]`); const bad = !ok(me[k]); f.classList.toggle('is-err', bad); if (bad && !first) first = f.querySelector('input'); });
+  first?.focus(); return !first;
+}
+function go(to) { if (to === 'pagamento' && step === 'dados' && !valid()) return; step = to; render(); $('#coBody').scrollTop = 0; }
+function finish(btn, ms = reduce ? 300 : 1400) {
+  btn.disabled = true; btn.textContent = 'Confirmando pagamento…';
+  setTimeout(() => { ordem = { id: 'IDR-' + (52000 + me.nome.length * 97), nome: me.nome, email: me.email, pay: pay === 'pix' ? 'Pix' : `cartão em ${$('#parc')?.value || 12}x` }; step = 'ok'; render(); }, ms);
+}
+const openCo = () => { if (step === 'ok') step = 'dados'; render(); co.classList.add('is-open'); document.body.style.overflow = 'hidden'; setTimeout(() => $('#coBody input:not([readonly])')?.focus({ preventScroll: true }), 50); };
+const closeCo = () => { co.classList.remove('is-open'); document.body.style.overflow = ''; };
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-buy]')) openCo();
+  if (e.target.closest('[data-close]')) closeCo();
+  const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go);
+  if (e.target.closest('[data-fill]')) { Object.assign(me, { nome: 'Ana Souza', email: 'ana.souza@email.com', cel: '(11) 98765-4321' }); render(); }
+  const p = e.target.closest('[data-pay]'); if (p && !p.disabled) finish(p);
+  const c = e.target.closest('[data-copy]'); if (c) { navigator.clipboard?.writeText(c.previousElementSibling.value).catch(() => {}); c.textContent = 'Copiado'; setTimeout(() => (c.textContent = 'Copiar'), 1500); }
+});
+co.addEventListener('input', (e) => { const i = e.target; if (!(i.name in me)) return; if (i.name === 'cel') i.value = maskCel(i.value.replace(/\D/g, '')); me[i.name] = i.value; i.closest('.field')?.classList.remove('is-err'); });
+co.addEventListener('change', (e) => { if (e.target.name === 'pay') { pay = e.target.value; render(); } });
+co.addEventListener('submit', (e) => { e.preventDefault(); go('pagamento'); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCo(); });
+
+// modo foto (prints do estudo de caso): ?r=1|2|3|fim  e  ?estado=dados|pix|cartao|ok
+const q = new URLSearchParams(location.search);
+if (q.get('aba')) abrirAba($('#tab-' + q.get('aba')));
+(q.get('fx') || '').split(',').filter(Boolean).forEach((n) => document.body.classList.add('fx' + n));
+if (q.get('av')) document.body.classList.add('av-' + q.get('av'));
+if (q.get('fala')) tVoce.classList.add('is-talking');
+if (q.get('tocando')) document.querySelector('.say')?.classList.add('is-on');
+const r = q.get('r');
+if (r) {
+  sound = false; soundBtn.setAttribute('aria-pressed', 'false'); $('#lobby').hidden = true;
+  const fill = (txt, who) => { cap.innerHTML = `<small>${who}</small>` + txt.split(' ').map((w) => `<span class="w is-on">${esc(w)}</span>`).join(' '); };
+  if (r === 'fim') { picks = [Q[0].opts[1], Q[1].opts[0], Q[2].opts[0]]; qi = 2; result(); }
+  else {
+    qi = +r - 1; stepEl.textContent = `Pergunta ${r} de 3`; run++;
+    if (q.get('p') != null) {
+      const i = +q.get('p'), o = Q[qi].opts[i];
+      talk.innerHTML = `<p class="talk__q">O que você responde?</p><div class="opts">${Q[qi].opts.map((x, j) => `<button class="opt en${j === i ? ' is-picked' : ''}" ${j === i ? '' : 'hidden'} disabled>${esc(x.t)}</button>`).join('')}</div>`;
+      picks[qi] = o; fill(o.re, 'Mark');
+      talk.insertAdjacentHTML('beforeend', `<div class="rafa"><img src="img/rafa-rosto.webp" alt=""><div><p class="rafa__who">Rafa comenta</p><p><span class="verdict verdict--${o.k}">${VERDICT[o.k]}.</span> ${esc(o.rafa)}</p></div></div><div class="talk__next"><button class="btn" data-next>Próxima pergunta</button></div>`);
+    } else {
+      fill(Q[qi].mark, 'Mark'); tMark.classList.add('is-talking');
+      talk.innerHTML = `<p class="talk__q">O que você responde?</p><div class="opts">${Q[qi].opts.map((o, i) => `<button class="opt en" data-opt="${i}">${esc(o.t)}</button>`).join('')}</div>`;
+    }
+  }
+  if (q.get('shot') !== null) $('#reuniao').scrollIntoView();
+}
+const est = q.get('estado');
+if (est) {
+  $('.co__panel').style.transition = 'none';
+  if (est !== 'dados') Object.assign(me, { nome: 'Ana Souza', email: 'ana.souza@email.com', cel: '(11) 98765-4321' });
+  step = est === 'dados' ? 'dados' : 'pagamento'; if (est === 'cartao') pay = 'cartao';
+  render(); co.classList.add('is-open');
+  if (est === 'ok') finish($('[data-pay]'), 0);
+}
+</script>
+<script src="en.js"></script>
+<script src="../../i18n.js" data-pos="bl" data-sobe-cel="92px"></script>
+</body>
+</html>

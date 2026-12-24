@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume — Skincare</title>
+<meta name="description" content="Lume: skincare em quatro passos. Gel de limpeza, sérum, hidratante e protetor solar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+/* LUME — loja de skincare (projeto fictício de portfólio). Regras em .deslop/ */
+:root {
+  --canvas: #FBF8F4; --cream: #F4EFE9; --sand: #E6D9CC; --ink: #2A2420; --ink2: #6E625A; --line: rgba(42,36,32,.12);
+  --serif: "Merriweather", Georgia, serif; --sans: "Figtree", system-ui, sans-serif;
+  --pad: clamp(18px, 4vw, 56px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 300; margin: 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--ink); color: #fff;
+  padding: 13px 26px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; transition: opacity .2s; }
+.btn:hover { opacity: .85; }
+.btn--light { background: #fff; color: var(--ink); }
+.link { border-bottom: 1px solid currentColor; padding-bottom: 2px; font-size: 13px; }
+
+/* topo */
+.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--pad);
+  color: #fff; font-size: 13px; transition: background .3s, color .3s; }
+.nav.is-solid { background: var(--canvas); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.nav__links { display: flex; gap: 26px; }
+.nav__logo { font-family: var(--serif); font-size: 20px; letter-spacing: .3em; padding-left: .3em; transition: opacity .3s; }
+.nav:not(.is-solid) .nav__logo { opacity: 0; } /* na capa o nome grande já está lá */
+.nav__bag { justify-self: end; background: none; border: 0; padding: 0; font-size: 13px; }
+.nav__menu { display: none; justify-self: start; background: none; border: 0; padding: 6px 6px 6px 0; }
+.nav__menu svg { width: 22px; height: 22px; display: block; }
+
+/* menu do celular: gaveta da esquerda */
+.menu .bag__panel { left: 0; right: auto; transform: translateX(-100%); box-shadow: 20px 0 50px rgba(42,36,32,.12); }
+.menu.is-open .bag__panel { transform: none; }
+.menu__links { display: grid; padding: 10px 24px; }
+.menu__links a { font-family: var(--serif); font-weight: 300; font-size: 26px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.menu__foot { margin-top: auto; padding: 24px; font-size: 13px; color: var(--ink2); }
+
+/* detalhes do produto */
+.card__img { border: 0; width: 100%; cursor: pointer; font: inherit; padding-top: 0; padding-inline: 0; }
+.card h3 { cursor: pointer; }
+.pv .bag__panel { width: min(520px, 100%); }
+.pv__img { aspect-ratio: 1; border-radius: 18px; background: var(--tint); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.pv__img img { height: 72%; width: auto; max-width: 70%; object-fit: contain; }
+.pv__img img.is-short { height: 44%; }
+.pv h2 { font-size: 30px; margin: 2px 0 6px; }
+.pv__price { display: flex; gap: 10px; align-items: baseline; font-size: 17px; font-weight: 500; }
+.pv__price span { font-size: 13px; font-weight: 400; color: var(--ink2); }
+.pv__long { margin: 14px 0 22px; }
+.pv h3 { font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; }
+.pv__block { border-top: 1px solid var(--line); padding: 16px 0; }
+.pv__block p { margin: 0; font-size: 14px; color: var(--ink2); }
+
+/* capa: só o vídeo, o nome, uma frase e um botão */
+.hero { position: relative; height: 100svh; min-height: 560px; background: #3a322c; color: #fff; overflow: hidden; }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,25,22,.18), rgba(30,25,22,0) 25%, rgba(30,25,22,0) 50%, rgba(30,25,22,.45)); }
+.hero__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(40px, 9vh, 90px); text-align: center; padding: 0 var(--pad); }
+.hero h1 { font-size: clamp(64px, 11vw, 168px); letter-spacing: .18em; padding-left: .18em; line-height: 1; }
+.hero p { margin: 14px 0 26px; font-size: 16px; }
+
+/* produtos */
+.shop { padding: clamp(64px, 9vw, 110px) var(--pad); }
+.shop__head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 28px; }
+.shop__head h2 { font-size: clamp(28px, 3vw, 40px); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { display: flex; flex-direction: column; }
+.card__img { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; background: var(--tint); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12%; overflow: hidden; }
+.card__img img { height: 76%; width: auto; max-width: 80%; object-fit: contain; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.card__img img.is-short { height: 46%; }
+.card:hover .card__img img { transform: translateY(-8px); }
+.card__badge { position: absolute; left: 14px; top: 14px; font-size: 11px; background: #fff; border-radius: 999px; padding: 3px 10px; }
+.card__step { margin: 14px 0 2px; font-size: 12px; color: var(--ink2); }
+.card h3 { font-size: 19px; }
+.card p { margin: 4px 0 0; font-size: 14px; color: var(--ink2); }
+.card__row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.card__price { font-size: 15px; font-weight: 500; }
+.add { border: 1px solid var(--ink); background: none; border-radius: 999px; padding: 8px 16px; font-size: 13px; transition: background .2s, color .2s; }
+.add:hover, .add.ok { background: var(--ink); color: #fff; }
+
+/* kit: vídeo | texto */
+.kit { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); }
+.kit__media { min-height: 560px; position: relative; }
+.kit__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kit__text { padding: clamp(40px, 6vw, 90px) var(--pad); align-self: center; max-width: 560px; }
+.kit h2 { font-size: clamp(30px, 3.2vw, 44px); }
+.kit__lead { color: var(--ink2); margin: 12px 0 24px; }
+.steps { list-style: none; margin: 0 0 28px; padding: 0; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 26px 36px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.steps li span:first-child { color: var(--ink2); font-size: 12px; }
+.steps img { height: 38px; width: 36px; object-fit: contain; }
+.steps li span:last-child { color: var(--ink2); }
+.kit__buy { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.kit__price b { font-family: var(--serif); font-weight: 300; font-size: 30px; }
+.kit__price s { color: var(--ink2); margin-left: 8px; font-size: 14px; }
+
+/* garantias */
+.perks { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px clamp(20px, 4vw, 56px); list-style: none; margin: 0; padding: 16px var(--pad);
+  border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink2); }
+.perks li { display: flex; align-items: center; gap: 8px; }
+.perks svg { width: 16px; height: 16px; flex: none; }
+
+/* ingredientes: 3 texturas de ponta a ponta */
+.ingr { padding-bottom: clamp(64px, 9vw, 110px); }
+.ingr__head { padding: 0 var(--pad) 28px; }
+.ingr__head h2 { font-size: clamp(28px, 3vw, 40px); }
+.ingr__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.ingr__img { aspect-ratio: 1; overflow: hidden; }
+.ingr__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.ingr__grid article:hover .ingr__img img { transform: scale(1.04); }
+.ingr__txt { padding: 18px var(--pad) 0 clamp(18px, 2vw, 28px); max-width: 420px; }
+.ingr__txt h3 { font-size: 22px; margin: 2px 0 6px; }
+.ingr__txt p { margin: 0; font-size: 14px; color: var(--ink2); }
+.ingr__grid article:first-child .ingr__txt { padding-left: var(--pad); }
+
+/* quiz */
+.quiz { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(30px, 6vw, 100px); padding: clamp(64px, 9vw, 110px) var(--pad); align-items: start; }
+.quiz h2 { font-size: clamp(28px, 3vw, 40px); }
+.quiz__lead { color: var(--ink2); margin: 12px 0 0; max-width: 360px; }
+.quiz__box { border-top: 1px solid var(--ink); padding-top: 18px; min-height: 330px; }
+.quiz__n { font-size: 12px; color: var(--ink2); }
+.quiz__q { font-family: var(--serif); font-weight: 300; font-size: 24px; margin: 6px 0 18px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 14px 16px; font-size: 14px; transition: border-color .2s; }
+.opt:hover { border-color: var(--ink); }
+.rec { list-style: none; margin: 0 0 18px; padding: 0; }
+.rec li { display: grid; grid-template-columns: 24px 40px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rec li span:first-child { font-size: 12px; color: var(--ink2); }
+.rec img { height: 44px; width: 40px; object-fit: contain; }
+.quiz__buy { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.quiz__note { font-size: 13px; color: var(--ink2); margin: 0 0 16px; }
+.redo { background: none; border: 0; padding: 0; font-size: 13px; border-bottom: 1px solid currentColor; }
+/* quiz em sálvia: separa a parte interativa sem cor pesada; opções em branco */
+.quiz { background: #DCE0D0; }
+.quiz .opt { border-color: transparent; }
+.quiz .opt:hover { border-color: var(--ink); }
+
+/* perguntas */
+.faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(30px, 6vw, 100px); padding: clamp(64px, 9vw, 110px) var(--pad); background: #EFDCD5; }
+.faq h2 { font-size: clamp(28px, 3vw, 40px); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font-size: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 20px; line-height: 1; transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 18px; color: var(--ink2); max-width: 560px; }
+
+/* depoimentos */
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 60px); padding: clamp(64px, 9vw, 110px) var(--pad); }
+.quotes__head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 0; }
+.quotes__head b { font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+.quotes__head span { font-family: var(--sans); font-size: 14px; color: var(--ink2); }
+.quotes__head i { font-style: normal; letter-spacing: .15em; color: var(--ink); font-size: 15px; }
+.quotes blockquote { margin: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+.quotes p { font-family: var(--serif); font-weight: 300; font-size: 19px; line-height: 1.5; margin: 0 0 12px; }
+.quotes cite { font-style: normal; font-size: 13px; color: var(--ink2); }
+
+/* rodapé */
+footer { padding: 40px var(--pad) 28px; display: grid; gap: 14px; font-size: 13px; color: var(--ink2); }
+footer .nav__logo { color: var(--ink); }
+.demo { grid-column: 1 / -1; font-size: 12px; margin: 0; }
+.demo a { text-decoration: underline; }
+
+/* sacola */
+.bag { position: fixed; inset: 0; z-index: 50; visibility: hidden; transition: visibility 0s .4s; }
+.bag.is-open { visibility: visible; transition: none; }
+.bag__bg { position: absolute; inset: 0; background: rgba(42,36,32,.3); opacity: 0; transition: opacity .3s; }
+.bag.is-open .bag__bg { opacity: 1; }
+.bag__panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--canvas); display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); box-shadow: -20px 0 50px rgba(42,36,32,.12); }
+.bag.is-open .bag__panel { transform: none; }
+.bag__top { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.bag__close { background: none; border: 0; font-size: 24px; line-height: 1; }
+.bag__body { flex: 1; overflow: auto; padding: 20px 24px; }
+.ship { font-size: 13px; margin: 0 0 18px; }
+.ship i { display: block; height: 3px; background: var(--sand); margin-top: 8px; border-radius: 3px; overflow: hidden; }
+.ship i b { display: block; height: 100%; background: var(--ink); transition: width .5s; }
+.item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.item__img { height: 76px; border-radius: 12px; background: var(--tint); display: grid; place-items: center; }
+.item__img img { max-height: 60px; }
+.item small { display: block; color: var(--ink2); }
+.qty { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 999px; margin-top: 6px; }
+.qty button { background: none; border: 0; width: 28px; height: 26px; }
+.qty span { min-width: 14px; text-align: center; font-size: 13px; }
+.bag__foot { padding: 18px 24px 24px; border-top: 1px solid var(--line); display: grid; gap: 14px; }
+.bag__total { display: flex; justify-content: space-between; font-size: 15px; }
+.bag__total--sm { font-size: 13px; color: var(--ink2); margin-bottom: -8px; }
+.empty { text-align: center; padding: 60px 0; color: var(--ink2); }
+
+/* checkout dentro da gaveta: entrega → pagamento → confirmado (simulado, nada sai do navegador) */
+.bag__title { display: flex; align-items: center; gap: 10px; }
+.bag__back { background: none; border: 0; padding: 0 4px 0 0; font-size: 18px; line-height: 1; letter-spacing: 0; }
+.bag__step { color: var(--ink2); letter-spacing: .04em; text-transform: none; font-size: 12px; }
+.co h3 { font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 22px 0 10px; }
+.co h3:first-child { margin-top: 0; }
+.demo-fill { background: none; border: 0; padding: 0; font-size: 13px; color: var(--ink2); border-bottom: 1px solid currentColor; margin-bottom: 18px; }
+.field { display: block; margin-bottom: 12px; }
+.field span { display: block; font-size: 13px; color: var(--ink2); margin-bottom: 4px; }
+.field input, .field select { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 11px 14px; font: 15px var(--sans); color: var(--ink); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--ink); }
+.field input[readonly] { background: var(--cream); color: var(--ink2); }
+.field small { display: none; font-size: 12px; color: #9A3F2E; margin-top: 4px; }
+.field.is-err input { border-color: #9A3F2E; }
+.field.is-err small { display: block; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer; font-size: 14px; background: #fff; }
+.choice small { display: block; color: var(--ink2); font-size: 12px; }
+.choice input { accent-color: var(--ink); margin: 0; }
+.choice:has(input:checked) { border-color: var(--ink); }
+.addr { font-size: 13px; color: var(--ink2); margin: 0 0 18px; }
+.addr button { background: none; border: 0; padding: 0; font-size: 13px; color: var(--ink); border-bottom: 1px solid currentColor; }
+.pix { display: grid; justify-items: center; gap: 12px; text-align: center; margin-top: 6px; }
+.pix svg { width: 168px; height: 168px; background: #fff; padding: 10px; border-radius: 12px; border: 1px solid var(--line); }
+.copy { display: flex; gap: 8px; width: 100%; }
+.copy input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); padding: 10px 12px; font: 12px var(--sans); color: var(--ink2); }
+.copy button { border: 1px solid var(--ink); background: none; border-radius: 999px; padding: 0 16px; font-size: 13px; white-space: nowrap; }
+.note { font-size: 12px; color: var(--ink2); margin: 10px 0 0; }
+.done h2 { font-size: 26px; margin: 4px 0 8px; }
+.done p { color: var(--ink2); font-size: 14px; margin: 0 0 18px; }
+.done ul { list-style: none; padding: 0; margin: 0 0 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.done li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+.fly { position: fixed; z-index: 60; pointer-events: none; object-fit: contain; }
+
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .hero video { object-position: 56% 40%; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 24px 10px; }
+  .card p { display: none; }
+  .card h3 { font-size: 16px; }
+  .card__row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .kit { grid-template-columns: 1fr; }
+  .kit__media { min-height: 0; aspect-ratio: 4 / 3; }
+  .quotes { grid-template-columns: 1fr; }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; font-size: 12px; }
+  .ingr__grid { grid-template-columns: 1fr; gap: 28px; }
+  .ingr__txt, .ingr__grid article:first-child .ingr__txt { padding: 14px var(--pad) 0; }
+  .quiz, .faq { grid-template-columns: 1fr; }
+  .opts { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <button class="nav__menu" id="menuBtn" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <nav class="nav__links" aria-label="Seções"><a href="#produtos">Produtos</a><a href="#ingredientes">Ingredientes</a><a href="#quiz">Qual a sua pele?</a></nav>
+  <a href="#" class="nav__logo" aria-label="Lume, início">LUME</a>
+  <button class="nav__bag" id="bagBtn">Sacola (<span id="bagCount">0</span>)</button>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <video autoplay muted loop playsinline poster="video/capa.jpg" aria-hidden="true"><source src="video/capa.mp4" type="video/mp4"></video>
+    <div class="hero__text">
+      <h1>LUME</h1>
+      <p>Skincare simples, em quatro passos.</p>
+      <a class="btn btn--light" href="#produtos">Ver produtos</a>
+    </div>
+  </section>
+
+  <ul class="perks" id="garantias" aria-label="Vantagens">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>Frete grátis acima de R$ 250</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg>Troca em 30 dias</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Testado por dermatologistas</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg>Vegano, sem teste em animais</li>
+  </ul>
+
+  <section class="shop" id="produtos">
+    <div class="shop__head"><h2>Os 4 passos</h2><a class="link" href="#kit">Kit completo · R$ 389</a></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="ingr" id="ingredientes">
+    <div class="ingr__head"><h2>O que tem dentro</h2></div>
+    <div class="ingr__grid">
+      <article><div class="ingr__img"><img src="img/texturas/serum.webp" alt="Gota de sérum âmbar escorrendo" loading="lazy"></div>
+        <div class="ingr__txt"><span class="card__step">Sérum Luz</span><h3>Vitamina C 10%</h3><p>Uniformiza o tom e devolve o viço. A niacinamida ajuda a controlar a oleosidade e os poros.</p></div></article>
+      <article><div class="ingr__img"><img src="img/texturas/hidratante.webp" alt="Creme hidratante espesso em redemoinho" loading="lazy"></div>
+        <div class="ingr__txt"><span class="card__step">Hidratante Calma</span><h3>Ceramidas + pantenol</h3><p>Repõem a barreira da pele e acalmam a vermelhidão. Textura de creme que some em segundos.</p></div></article>
+      <article><div class="ingr__img"><img src="img/texturas/gel.webp" alt="Gel de limpeza transparente com bolhas" loading="lazy"></div>
+        <div class="ingr__txt"><span class="card__step">Gel de Limpeza</span><h3>Aveia + pH 5,5</h3><p>Limpa sem tirar a hidratação natural. A pele não fica repuxando depois de lavar.</p></div></article>
+    </div>
+  </section>
+
+  <section class="kit" id="kit">
+    <div class="kit__media"><video muted loop playsinline preload="none" poster="video/casa.jpg" aria-hidden="true" id="kitVideo"><source src="video/casa.mp4" type="video/mp4"></video></div>
+    <div class="kit__text">
+      <h2>Kit rotina completa</h2>
+      <p class="kit__lead">Os quatro produtos, na ordem de uso. De manhã os quatro; à noite, sem o protetor.</p>
+      <ol class="steps" id="steps"></ol>
+      <div class="kit__buy">
+        <span class="kit__price"><b>R$ 389</b><s>R$ 486</s></span>
+        <button class="btn" data-add="kit">Adicionar kit</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <div>
+      <h2>Qual a sua pele?</h2>
+      <p class="quiz__lead">Três perguntas e a gente monta a sua rotina. Leva menos de um minuto.</p>
+    </div>
+    <div class="quiz__box" id="quizBox" aria-live="polite"></div>
+  </section>
+
+  <section class="quotes" id="depoimentos" aria-label="O que as clientes dizem">
+    <p class="quotes__head"><b>4,8</b><i aria-hidden="true">★★★★★</i><span>média de 312 avaliações de clientes</span></p>
+    <blockquote><p>“O sérum não arde e não deixa a pele grudando. Uso há dois meses.”</p><cite>Mariana, pele mista</cite></blockquote>
+    <blockquote><p>“Primeiro protetor que não deixa meu rosto branco nas fotos.”</p><cite>Juliana, pele negra</cite></blockquote>
+    <blockquote><p>“Comprei o kit para parar de errar a ordem. Deu certo.”</p><cite>Camila, pele seca</cite></blockquote>
+  </section>
+
+  <section class="faq" id="perguntas">
+    <h2>Perguntas frequentes</h2>
+    <div>
+      <details><summary>Posso usar o Sérum Luz junto com ácidos?</summary><p>Pode, em horários diferentes: o sérum de manhã e o ácido à noite. Assim um não atrapalha o outro.</p></details>
+      <details><summary>Grávidas podem usar?</summary><p>Os quatro produtos não têm retinoides nem ácido salicílico. Mesmo assim, mostre os rótulos para a sua médica antes de começar.</p></details>
+      <details><summary>Quanto tempo dura cada produto?</summary><p>Usando todo dia: gel cerca de 3 meses, sérum e hidratante cerca de 2 meses, protetor cerca de 6 semanas.</p></details>
+      <details><summary>Em quanto tempo vejo resultado?</summary><p>Textura e hidratação mudam na primeira semana. Manchas começam a clarear entre 6 e 8 semanas, desde que você use protetor todo dia.</p></details>
+      <details><summary>Como funciona a troca?</summary><p>Se a sua pele não se adaptar, você troca em até 30 dias, mesmo com o produto aberto.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="nav__logo">LUME</span>
+  <p class="demo">Frete grátis acima de R$ 250. Projeto fictício de portfólio por <a href="../../index.html#trabalhos">Rhay Pires</a> · produtos gerados com IA · vídeos reais do <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> (capa: Yan Krukau)</p>
+</footer>
+
+<div class="bag" id="bag" role="dialog" aria-modal="true" aria-label="Sacola">
+  <div class="bag__bg" data-close></div>
+  <div class="bag__panel">
+    <div class="bag__top"><span class="bag__title" id="bagTitle">Sacola</span><button class="bag__close" data-close aria-label="Fechar">×</button></div>
+    <div class="bag__body" id="bagBody"></div>
+    <div class="bag__foot" id="bagFoot"></div>
+  </div>
+</div>
+
+<div class="bag menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="bag__bg" data-close></div>
+  <div class="bag__panel">
+    <div class="bag__top"><span>Menu</span><button class="bag__close" data-close aria-label="Fechar">×</button></div>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="#produtos" data-close>Produtos</a><a href="#ingredientes" data-close>Ingredientes</a><a href="#kit" data-close>Kit rotina completa</a>
+      <a href="#quiz" data-close>Qual a sua pele?</a><a href="#perguntas" data-close>Perguntas frequentes</a>
+    </nav>
+    <p class="menu__foot">Frete grátis acima de R$ 250 · Troca em 30 dias</p>
+  </div>
+</div>
+
+<div class="bag pv" id="pv" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+  <div class="bag__bg" data-close></div>
+  <div class="bag__panel">
+    <div class="bag__top"><span id="pvStep">Produto</span><button class="bag__close" data-close aria-label="Fechar">×</button></div>
+    <div class="bag__body" id="pvBody"></div>
+    <div class="bag__foot" id="pvFoot"></div>
+  </div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR', v % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
+
+const PRODUCTS = [
+  { id: 'gel', step: 'Limpar', name: 'Gel de Limpeza', desc: 'Limpa sem repuxar. pH 5,5.', size: '200 ml', price: 89, tint: '#DDE3E4', img: 'img/produtos/gel.webp' },
+  { id: 'serum', step: 'Tratar', name: 'Sérum Luz', desc: 'Vitamina C 10% e niacinamida.', size: '30 ml', price: 159, tint: '#F1E2CF', img: 'img/produtos/serum.webp', badge: 'Mais vendido' },
+  { id: 'hidratante', step: 'Hidratar', name: 'Hidratante Calma', desc: 'Ceramidas e pantenol.', size: '50 g', price: 129, tint: '#DCE0D0', img: 'img/produtos/hidratante.webp', short: true },
+  { id: 'protetor', step: 'Proteger', name: 'Protetor FPS 50', desc: 'Toque seco, sem efeito branco.', size: '60 g', price: 109, tint: '#EFDCD5', img: 'img/produtos/protetor.webp' },
+];
+const MORE = {
+  gel: { long: 'Gel transparente que tira a oleosidade e o protetor do dia sem deixar a pele repuxando.', how: 'Massageie no rosto molhado por 30 segundos, de manhã e à noite. Enxágue com água morna.', inci: 'Aveia coloidal, glicerina, betaína e pantenol. pH 5,5. Sem sulfato e sem perfume.' },
+  serum: { long: 'Sérum leve de vitamina C estável, que uniformiza o tom e deixa a pele com viço.', how: 'De manhã, 3 a 4 gotas no rosto seco, depois do gel. Espere 1 minuto antes do hidratante.', inci: 'Vitamina C (ascorbil glucosídeo) 10%, niacinamida 4%, ácido hialurônico e vitamina E.' },
+  hidratante: { long: 'Creme de textura leve que reforça a barreira da pele e acalma a vermelhidão.', how: 'Uma quantidade do tamanho de uma ervilha no rosto e no pescoço, de manhã e à noite.', inci: 'Ceramidas, pantenol 5%, esqualano e manteiga de karité.' },
+  protetor: { long: 'Protetor de toque seco que não deixa o rosto branco. Dá para usar no lugar da base.', how: 'Último passo da manhã: dois dedos de produto no rosto. Reaplique a cada 3 horas no sol.', inci: 'FPS 50 e PPD 17, filtros fotoestáveis, niacinamida e sílica. Sem perfume.' },
+};
+const KIT = { id: 'kit', name: 'Kit rotina completa', size: '4 produtos', price: 389, tint: '#E6D9CC', img: 'img/produtos/kit.webp' };
+const find = (id) => [...PRODUCTS, KIT].find((p) => p.id === id);
+
+$('#grid').innerHTML = PRODUCTS.map((p, i) => `
+  <article class="card" style="--tint:${p.tint}">
+    <button class="card__img" data-view="${p.id}" aria-label="Ver detalhes: ${p.name}">${p.badge ? `<span class="card__badge">${p.badge}</span>` : ''}<img src="${p.img}" alt="${p.name} Lume" class="${p.short ? 'is-short' : ''}"></button>
+    <span class="card__step">0${i + 1} · ${p.step}</span>
+    <h3 data-view="${p.id}">${p.name}</h3><p>${p.desc} ${p.size}.</p>
+    <div class="card__row"><span class="card__price">${brl(p.price)}</span><button class="add" data-add="${p.id}">Adicionar</button></div>
+  </article>`).join('');
+$('#steps').innerHTML = PRODUCTS.map((p, i) => `<li><span>0${i + 1}</span><img src="${p.img}" alt=""><span>${p.name}</span><span>${p.step}</span></li>`).join('');
+
+// ---------- sacola ----------
+const cart = {};
+const bag = $('#bag'), bagBtn = $('#bagBtn');
+const FREE = 250;
+const sub = () => Object.entries(cart).reduce((s, [id, q]) => s + find(id).price * q, 0);
+let step = 'sacola'; // sacola → dados → pagamento → ok
+function render() {
+  const n = Object.values(cart).reduce((a, b) => a + b, 0);
+  const total = sub();
+  $('#bagCount').textContent = n;
+  if (!n && step !== 'ok') step = 'sacola';
+  if (step !== 'sacola') return checkout();
+  $('#bagTitle').textContent = 'Sacola';
+  if (!n) {
+    $('#bagBody').innerHTML = '<p class="empty">Sua sacola está vazia.</p>';
+    $('#bagFoot').innerHTML = '<a class="btn" href="#produtos" data-close>Ver produtos</a>';
+    return;
+  }
+  const left = FREE - total;
+  $('#bagBody').innerHTML = `<p class="ship">${left > 0 ? `Faltam ${brl(left)} para o frete grátis` : 'Frete grátis'}<i><b style="width:${Math.min(100, total / FREE * 100)}%"></b></i></p>` +
+    Object.entries(cart).map(([id, q]) => { const p = find(id); return `
+      <div class="item"><span class="item__img" style="--tint:${p.tint}"><img src="${p.img}" alt=""></span>
+        <div>${p.name}<small>${p.size}</small><span class="qty"><button data-q="${id}" data-d="-1" aria-label="Tirar um">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="Pôr mais um">+</button></span></div>
+        <span>${brl(p.price * q)}</span></div>`; }).join('');
+  $('#bagFoot').innerHTML = `<div class="bag__total"><span>Subtotal</span><b>${brl(total)}</b></div><button class="btn" data-go="dados">Finalizar compra</button>`;
+}
+
+// ---------- checkout simulado: nada é cobrado e nenhum dado sai do navegador ----------
+const ship = { email: '', nome: '', cel: '', cep: '', end: '', comp: '', cidade: '', frete: 'padrao' };
+let pay = 'pix', order = null;
+const FRETES = { padrao: { name: 'Padrão', when: '5 a 8 dias úteis', price: () => (sub() >= FREE ? 0 : 19.9) }, expressa: { name: 'Expressa', when: '2 a 3 dias úteis', price: () => 29.9 } };
+const freteVal = () => FRETES[ship.frete].price();
+const EXEMPLO = { email: 'ana.souza@email.com', nome: 'Ana Souza', cel: '(11) 98765-4321', cep: '05414-000', end: 'Rua Cardeal Arcoverde, 1200', comp: 'Apto 42', cidade: 'São Paulo, SP' };
+const FIELDS = [
+  ['email', 'E-mail', 'email', 'você@email.com', (v) => /^\S+@\S+\.\S+$/.test(v), 'Confira o e-mail'],
+  ['nome', 'Nome completo', 'text', '', (v) => v.trim().split(/\s+/).length >= 2, 'Escreva nome e sobrenome'],
+  ['cel', 'Celular', 'tel', '(11) 90000-0000', (v) => v.replace(/\D/g, '').length === 11, 'Celular com DDD, 11 números'],
+  ['cep', 'CEP', 'text', '00000-000', (v) => v.replace(/\D/g, '').length === 8, 'O CEP tem 8 números'],
+  ['end', 'Rua e número', 'text', '', (v) => /\d/.test(v) && v.trim().length > 4, 'Inclua o número da casa'],
+  ['comp', 'Complemento (opcional)', 'text', 'Apto, bloco', () => true, ''],
+  ['cidade', 'Cidade e estado', 'text', 'São Paulo, SP', (v) => v.trim().length > 2, 'Escreva a cidade'],
+];
+const mask = { cel: (d) => d.slice(0, 11).replace(/^(\d{0,2})(\d{0,5})(\d{0,4}).*/, (m, a, b, c) => (a ? `(${a}` : '') + (a.length === 2 ? ') ' : '') + b + (c ? '-' + c : '')),
+  cep: (d) => d.slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2') };
+
+// QR de mentira, sempre o mesmo desenho para o mesmo pedido
+function fakeQR(seed) {
+  let s = seed, cells = '';
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const N = 25, finder = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].some(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > .52) cells += `M${x} ${y}h1v1h-1z`;
+  const box = (a, b) => `M${a} ${b}h7v7h-7zM${a + 1} ${b + 1}v5h5v-5zM${a + 2} ${b + 2}h3v3h-3z`;
+  return `<svg viewBox="0 0 ${N} ${N}" aria-label="QR code de demonstração" role="img"><path fill="#2A2420" fill-rule="evenodd" d="${box(0, 0)}${box(N - 7, 0)}${box(0, N - 7)}${cells}"/></svg>`;
+}
+
+function head(label, n, back) {
+  $('#bagTitle').innerHTML = (back ? `<button class="bag__back" data-go="${back}" aria-label="Voltar">←</button>` : '') + label + (n ? ` <span class="bag__step">${n} de 2</span>` : '');
+}
+function totals() {
+  const f = freteVal();
+  return `<div class="bag__total bag__total--sm"><span>Produtos ${brl(sub())} · Frete ${f ? brl(f) : 'grátis'}</span></div><div class="bag__total"><span>Total</span><b>${brl(sub() + f)}</b></div>`;
+}
+function checkout() {
+  const body = $('#bagBody'), foot = $('#bagFoot');
+  if (step === 'dados') {
+    head('Entrega', 1, 'sacola');
+    body.innerHTML = `<form class="co" id="coForm" novalidate>
+      <button type="button" class="demo-fill" data-fill>Só olhando? Preencher com dados de exemplo</button>
+      <h3>Seus dados</h3>${FIELDS.slice(0, 3).map(fieldHTML).join('')}
+      <h3>Endereço</h3>${FIELDS.slice(3).map(fieldHTML).join('')}
+      <h3>Frete</h3>${Object.entries(FRETES).map(([k, f]) => `<label class="choice"><input type="radio" name="frete" value="${k}" ${ship.frete === k ? 'checked' : ''}><span>${f.name}<small>${f.when}</small></span><span>${f.price() ? brl(f.price()) : 'Grátis'}</span></label>`).join('')}
+    </form>`;
+    foot.innerHTML = totals() + `<button class="btn" data-go="pagamento">Ir para o pagamento</button>`;
+  }
+  if (step === 'pagamento') {
+    head('Pagamento', 2, 'dados');
+    const code = `00020126580014BR.GOV.BCB.PIX0136lume-demo-${String(sub() * 100 + freteVal() * 100 | 0).padStart(6, '0')}5204000053039865802BR5909LUME DEMO6009SAO PAULO6304A1F3`;
+    body.innerHTML = `<div class="co">
+      <p class="addr">Entregar para ${esc(ship.nome)} em ${esc(ship.end)}${ship.comp ? ', ' + esc(ship.comp) : ''}, ${esc(ship.cidade)}. <button data-go="dados">Alterar</button></p>
+      <label class="choice"><input type="radio" name="pay" value="pix" ${pay === 'pix' ? 'checked' : ''}><span>Pix<small>Aprovado na hora</small></span><span></span></label>
+      <label class="choice"><input type="radio" name="pay" value="cartao" ${pay === 'cartao' ? 'checked' : ''}><span>Cartão de crédito<small>Até 3x sem juros</small></span><span></span></label>
+      ${pay === 'pix' ? `<div class="pix">${fakeQR(sub() + 7)}
+        <div class="copy"><input readonly value="${code}" aria-label="Código Pix copia e cola"><button data-copy>Copiar</button></div></div>
+        <p class="note">Loja de demonstração: o QR e o código não cobram nada.</p>`
+      : `<div style="margin-top:14px">
+        <label class="field"><span>Número do cartão</span><input readonly value="4242 4242 4242 4242"></label>
+        <label class="field"><span>Nome no cartão</span><input readonly value="${esc(ship.nome.toUpperCase())}"></label>
+        <div class="two-col"><label class="field"><span>Validade</span><input readonly value="12/30"></label><label class="field"><span>CVV</span><input readonly value="123"></label></div>
+        <label class="field"><span>Parcelas</span><select id="parc">${[1, 2, 3].map((p) => `<option value="${p}">${p}x de ${brl(Math.round((sub() + freteVal()) / p * 100) / 100)} sem juros</option>`).join('')}</select></label>
+        <p class="note">Loja de demonstração: o cartão de teste já vem preenchido e nada é cobrado.</p></div>`}
+    </div>`;
+    foot.innerHTML = totals() + `<button class="btn" data-pay>${pay === 'pix' ? 'Já paguei' : `Pagar ${brl(sub() + freteVal())}`}</button>`;
+  }
+  if (step === 'ok') {
+    head('Pedido confirmado');
+    const o = order;
+    body.innerHTML = `<div class="done"><span class="bag__step">Pedido ${o.id}</span><h2>Obrigada, ${esc(o.nome.split(' ')[0])}</h2>
+      <p>Pago com ${o.pay}. Chega em ${o.when} em ${esc(o.end)}, ${esc(o.cidade)}.</p>
+      <ul>${o.items.map(([n, q, v]) => `<li><span>${q}x ${n}</span><span>${brl(v)}</span></li>`).join('')}<li><span>Frete</span><span>${o.frete ? brl(o.frete) : 'Grátis'}</span></li><li><b>Total</b><b>${brl(o.total)}</b></li></ul>
+      <p class="note">Loja de demonstração: nenhum pedido foi enviado e nada foi cobrado.</p></div>`;
+    foot.innerHTML = `<button class="btn" data-go="fim">Continuar comprando</button>`;
+  }
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function fieldHTML([k, label, type, ph, , err]) {
+  return `<label class="field" data-f="${k}"><span>${label}</span><input name="${k}" type="${type}" value="${esc(ship[k])}" placeholder="${ph}" ${k === 'cel' || k === 'cep' ? 'inputmode="numeric"' : ''} autocomplete="${{ email: 'email', nome: 'name', cel: 'tel', cep: 'postal-code', end: 'address-line1', comp: 'address-line2', cidade: 'address-level2' }[k]}"><small>${err}</small></label>`;
+}
+function valid() {
+  let first = null;
+  FIELDS.forEach(([k, , , , ok]) => { const f = $(`[data-f="${k}"]`); const bad = !ok(ship[k]); f.classList.toggle('is-err', bad); if (bad && !first) first = f.querySelector('input'); });
+  if (first) first.focus();
+  return !first;
+}
+function go(to) {
+  if (to === 'pagamento' && step === 'dados' && !valid()) return;
+  if (to === 'fim') { step = 'sacola'; render(); close(); return; }
+  step = to; render();
+  $('#bagBody').scrollTop = 0;
+  if (to === 'dados') $('#coForm input')?.focus({ preventScroll: true });
+}
+function finish(btn, wait = reduce ? 300 : 1400) {
+  btn.disabled = true; btn.textContent = 'Confirmando pagamento…';
+  setTimeout(() => {
+    const f = freteVal();
+    order = { id: 'LUM-' + (48000 + (sub() * 7) % 1000), nome: ship.nome, end: ship.end + (ship.comp ? ', ' + ship.comp : ''), cidade: ship.cidade,
+      when: FRETES[ship.frete].when, pay: pay === 'pix' ? 'Pix' : `cartão em ${$('#parc')?.value || 1}x`, frete: f, total: sub() + f,
+      items: Object.entries(cart).map(([id, q]) => [find(id).name, q, find(id).price * q]) };
+    Object.keys(cart).forEach((k) => delete cart[k]); // pedido feito: sacola esvazia
+    step = 'ok'; render();
+  }, wait);
+}
+$('#bagBody').addEventListener('input', (e) => {
+  const i = e.target; if (!i.name || !(i.name in ship)) return;
+  if (mask[i.name]) i.value = mask[i.name](i.value.replace(/\D/g, ''));
+  ship[i.name] = i.value; i.closest('.field')?.classList.remove('is-err');
+});
+$('#bagBody').addEventListener('submit', (e) => { e.preventDefault(); go('pagamento'); });
+$('#bagBody').addEventListener('change', (e) => {
+  if (e.target.name === 'frete') { ship.frete = e.target.value; checkout(); }
+  if (e.target.name === 'pay') { pay = e.target.value; checkout(); }
+});
+bag.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); }
+  if (e.target.closest('[data-fill]')) { Object.assign(ship, EXEMPLO); checkout(); }
+  const p = e.target.closest('[data-pay]'); if (p && !p.disabled) finish(p);
+  const c = e.target.closest('[data-copy]');
+  if (c) { navigator.clipboard?.writeText(c.previousElementSibling.value).catch(() => {}); c.textContent = 'Copiado'; setTimeout(() => (c.textContent = 'Copiar'), 1500); }
+});
+const shut = () => document.querySelectorAll('.bag.is-open').forEach((d) => d.classList.remove('is-open'));
+const open = (el) => { shut(); el.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+const close = () => { shut(); document.body.style.overflow = ''; };
+
+// painel de detalhes do produto
+function view(id) {
+  const p = find(id), m = MORE[id], i = PRODUCTS.indexOf(p);
+  $('#pvStep').textContent = `Passo 0${i + 1} · ${p.step}`;
+  $('#pvBody').innerHTML = `<div class="pv__img" style="--tint:${p.tint}"><img src="${p.img}" alt="${p.name} Lume" class="${p.short ? 'is-short' : ''}"></div>
+    <h2>${p.name}</h2><p class="pv__price">${brl(p.price)} <span>${p.size}</span></p>
+    <p class="pv__long">${m.long}</p>
+    <div class="pv__block"><h3>Como usar</h3><p>${m.how}</p></div>
+    <div class="pv__block"><h3>O que tem dentro</h3><p>${m.inci}</p></div>`;
+  $('#pvFoot').innerHTML = `<button class="btn" data-add="${id}">Adicionar à sacola · ${brl(p.price)}</button>`;
+  open($('#pv'));
+}
+
+// o produto voa até "Sacola" no topo (de uma foto da página ou, sem foto, de cima do botão)
+function fly(img, btn, src) {
+  if (reduce) return;
+  let r;
+  if (img) r = img.getBoundingClientRect();
+  else { const b = btn.getBoundingClientRect(); r = { left: b.left + b.width / 2 - 60, top: b.top - 110, width: 120, height: 104 }; }
+  const t = bagBtn.getBoundingClientRect();
+  const f = img ? img.cloneNode() : Object.assign(new Image(), { src }); f.className = 'fly';
+  Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.append(f);
+  const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2);
+  f.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px, ${dy * .5 - 60}px) scale(.5) rotate(-8deg)`, offset: .5 }, { transform: `translate(${dx}px, ${dy}px) scale(.08) rotate(-18deg)`, opacity: .4 }],
+    { duration: 800, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => f.remove();
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-add]');
+  if (a) {
+    const ids = a.dataset.add.split(',');
+    ids.forEach((id) => { cart[id] = (cart[id] || 0) + 1; }); render();
+    fly(a.closest('.card')?.querySelector('.card__img img') || (a.closest('.pv') && $('.pv__img img')), a, find(ids.length > 1 ? 'kit' : ids[0]).img);
+    a.dataset.label ||= a.textContent; a.classList.add('ok'); a.textContent = 'Na sacola';
+    clearTimeout(a._t); a._t = setTimeout(() => { a.classList.remove('ok'); a.textContent = a.dataset.label; }, 1400);
+  }
+  const q = e.target.closest('[data-q]');
+  if (q) { cart[q.dataset.q] += +q.dataset.d; if (cart[q.dataset.q] <= 0) delete cart[q.dataset.q]; render(); }
+  const v = e.target.closest('[data-view]'); if (v) view(v.dataset.view);
+  if (e.target.closest('[data-close]')) close();
+});
+bagBtn.addEventListener('click', () => { step = 'sacola'; render(); open(bag); });
+$('#menuBtn').addEventListener('click', () => open($('#menu')));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+render();
+
+// ---------- quiz: 3 perguntas → rotina recomendada ----------
+const QUIZ = [
+  { q: 'Como a sua pele está no fim do dia?', a: [['oleosa', 'Oleosa no rosto todo'], ['mista', 'Oleosa só na testa e no nariz'], ['seca', 'Repuxando, seca'], ['normal', 'Normal, sem nada demais']] },
+  { q: 'O que mais te incomoda?', a: [['manchas', 'Manchas e pele sem viço'], ['vermelhidao', 'Vermelhidão e sensibilidade'], ['poros', 'Poros e cravos'], ['prevenir', 'Nada, quero prevenir']] },
+  { q: 'Quanto tempo você tem de manhã?', a: [['rapido', '1 minuto, no máximo'], ['calma', 'Uns 5 minutos']] },
+];
+let qi = 0, ans = [];
+function quiz() {
+  const box = $('#quizBox');
+  if (qi < QUIZ.length) {
+    const it = QUIZ[qi];
+    box.innerHTML = `<span class="quiz__n">${qi + 1} de ${QUIZ.length}</span><p class="quiz__q">${it.q}</p>
+      <div class="opts">${it.a.map(([v, l]) => `<button class="opt" data-v="${v}">${l}</button>`).join('')}</div>`;
+    return;
+  }
+  const [pele, inc, tempo] = ans;
+  const rec = ['gel'];
+  if (inc === 'manchas' || inc === 'poros') rec.push('serum');
+  if (pele === 'seca' || pele === 'normal' || inc === 'vermelhidao') rec.push('hidratante');
+  if (tempo === 'calma' && !rec.includes('serum')) rec.push('serum');
+  rec.push('protetor');
+  const items = PRODUCTS.filter((p) => rec.includes(p.id));
+  const total = items.reduce((s, p) => s + p.price, 0);
+  const why = { manchas: 'a vitamina C do sérum cuida das manchas', poros: 'a niacinamida do sérum ajuda nos poros', vermelhidao: 'as ceramidas do hidratante acalmam a pele', prevenir: 'limpar e proteger já previne quase tudo' }[inc];
+  box.innerHTML = `<span class="quiz__n">Sua rotina</span><p class="quiz__q">${items.length} passos para você</p>
+    <p class="quiz__note">Porque ${why}. Protetor todo dia, sempre.</p>
+    <ol class="rec">${items.map((p) => `<li><span>0${PRODUCTS.indexOf(p) + 1}</span><img src="${p.img}" alt=""><span>${p.name}</span><span>${brl(p.price)}</span></li>`).join('')}</ol>
+    <div class="quiz__buy">${items.length === 4 ? '<button class="btn" data-add="kit">Levar o kit · R$ 389</button>' : `<button class="btn" data-add="${rec.join(',')}">Adicionar os ${items.length} · ${brl(total)}</button>`}
+    <button class="redo" id="redo">Refazer</button></div>`;
+}
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('.opt'); if (o) { ans.push(o.dataset.v); qi++; quiz(); }
+  if (e.target.closest('#redo')) { qi = 0; ans = []; quiz(); }
+});
+quiz();
+
+// topo fica sólido depois da capa
+const nav = $('#nav');
+new IntersectionObserver(([en]) => nav.classList.toggle('is-solid', !en.isIntersecting), { rootMargin: '-60px 0px 0px 0px' }).observe($('#hero'));
+
+// o vídeo do kit só toca quando aparece
+const kv = $('#kitVideo');
+if (!reduce) new IntersectionObserver(([en]) => en.isIntersecting ? kv.play().catch(() => {}) : kv.pause(), { threshold: .3 }).observe(kv);
+
+// ?shot=secao: modo foto para o estudo de caso (mostra só a seção pedida)
+const shot = new URLSearchParams(location.search).get('shot');
+if (shot) {
+  const ids = shot.split(','); // várias seções: ?shot=quiz,depoimentos,perguntas,rodape
+  document.querySelectorAll('main > *').forEach((s) => { if (!ids.includes(s.id)) s.style.display = 'none'; });
+  if (shot !== 'hero') { if (!ids.includes('rodape')) $('footer').style.display = 'none'; document.getElementById(ids[0]).style.marginTop = '64px'; }
+  if (shot === 'kit') kv.preload = 'auto';
+}
+// ?estado=: deixa um estado aberto para o print (rotina | sacola | produto | menu)
+const estado = new URLSearchParams(location.search).get('estado');
+if (estado === 'rotina') { ans = ['mista', 'manchas', 'calma']; qi = 3; quiz(); }
+if (['sacola', 'dados', 'pix', 'cartao', 'confirmado'].includes(estado)) {
+  cart.serum = 1; cart.hidratante = 1; cart.protetor = 1;
+  if (estado !== 'sacola') Object.assign(ship, EXEMPLO);
+  step = { sacola: 'sacola', dados: 'dados', pix: 'pagamento', cartao: 'pagamento', confirmado: 'pagamento' }[estado];
+  if (estado === 'cartao') pay = 'cartao';
+  bag.querySelector('.bag__panel').style.transition = 'none'; // print sem a gaveta no meio do caminho
+  render(); open(bag);
+  if (estado === 'confirmado') finish($('[data-pay]'), 0);
+}
+if (estado === 'produto') { $('#pv .bag__panel').style.transition = 'none'; view('serum'); }
+if (estado === 'menu') { $('#menu .bag__panel').style.transition = 'none'; open($('#menu')); }
+</script>
+<script src="en.js"></script>
+<script src="../../i18n.js" data-pos="bl"></script>
+</body>
+</html>

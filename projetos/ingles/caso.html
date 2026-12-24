@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglês de Reunião · estudo de caso · Rhay Pires</title>
+<meta name="description" content="Inglês de Reunião, página de venda fictícia de um curso de inglês para o trabalho, com aula em vídeo, reunião de teste e compra no próprio site. Design e código de Rhay Pires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Estudo de caso em formato de relato: uma coluna, imagens limpas, títulos simples */
+:root { --page:#F3EFE8; --text:#1d1b19; --text2:#4a443e; --muted:#7d776f; --line:rgba(29,27,25,.14);
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  --pad:clamp(16px,5vw,72px); --wide:1180px; --read:620px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+main { max-width: var(--wide); margin: 0 auto; padding: 0 var(--pad) 48px; }
+.read { max-width: var(--read); }
+.shot { border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
+
+.back { display: inline-block; margin: 28px 0 56px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--text); }
+h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; max-width: 15em; }
+.sub { margin: 16px 0 40px; color: var(--text2); font-size: 16px; }
+.sub a { color: var(--text); text-underline-offset: 3px; }
+.intro { margin-top: 32px; font-size: 19px; color: var(--text2); }
+
+h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; margin: 110px 0 28px; }
+
+/* passos: 3 telas do celular, na ordem em que a cliente usa */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 3vw, 40px); list-style: none; padding: 0; margin: 0; }
+.steps img { border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
+.row > * { min-width: 0; }
+.row video { display:block; width:100%; height:auto; }
+.stack { display:grid; gap:14px; }
+.wide { margin-top: 28px; }
+.steps p { margin: 14px 0 0; font-size: 15px; color: var(--text2); }
+.steps b { font-weight: 500; color: var(--text); }
+
+/* mudanças: uma grande, duas em linha */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pair figure { margin: 0; }
+.pair figcaption, .note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.big + p { margin-top: 22px; }
+.row { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, var(--read)); gap: clamp(20px, 4vw, 48px); padding: 32px 0; border-top: 1px solid var(--line); align-items: start; }
+.row:first-of-type { margin-top: 40px; }
+.row h3 { font-size: 26px; line-height: 1.15; margin-bottom: 10px; }
+.row p { color: var(--text2); margin: 0; }
+
+.wire { max-width: min(560px, 100%); margin-top: 8px; }
+
+.foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 110px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 15px; }
+.foot a { text-underline-offset: 3px; }
+.foot small { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .back { margin-bottom: 36px; }
+  h2 { margin-top: 80px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .row { grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../../index.html#trabalhos">← Trabalhos</a>
+
+  <h1>Inglês de Reunião, página de venda de um curso com reunião de teste e compra no próprio site</h1>
+  <p class="sub">Projeto fictício, 2026. Design e código meus. <a href="index.html" target="_blank" rel="noopener">Abrir o site ↗</a></p>
+
+  <img class="shot" src="caso/capa.webp" alt="Capa do site: título Sua próxima reunião em inglês, sem travar, com sem travar em marca-texto amarelo, dois botões e a aula do Rafa em vídeo logo abaixo" width="1440" height="1000">
+
+  <p class="intro read">Fiz a página de venda de um curso de inglês para quem entende tudo numa reunião de trabalho, mas trava na hora de falar. O professor, Rafa Nunes, e os alunos são inventados. Na página dá para assistir a um trecho de aula, fazer uma reunião de teste com um chefe americano, ver o que cada parte do curso ensina e comprar com Pix ou cartão. O pagamento é simulado.</p>
+
+  <h2>O que o aluno faz na página</h2>
+  <ol class="steps">
+    <li><img src="caso/passo-aula.webp" alt="Aula no celular: o Rafa de fone falando, com legenda em inglês acendendo palavra por palavra e a tradução embaixo" width="585" height="1266" loading="lazy">
+      <p><b>1.</b> Assiste a um trecho de aula do Rafa, com legenda em inglês e em português</p></li>
+    <li><img src="caso/passo-reuniao.webp" alt="Reunião de teste no celular: o chefe Mark pergunta, a resposta escolhida aparece e o Rafa comenta" width="585" height="1266" loading="lazy">
+      <p><b>2.</b> Entra numa reunião com o Mark, escolhe o que responder e o Rafa comenta cada resposta</p></li>
+    <li><img src="caso/passo-abas.webp" alt="Aba E-mails aberta no celular, com as 5 aulas e a duração de cada uma" width="585" height="1266" loading="lazy">
+      <p><b>3.</b> Troca entre reuniões, e-mails, entrevistas e apresentações para ver as aulas de cada parte</p></li>
+    <li><img src="caso/passo-pix.webp" alt="Pagamento no celular: curso, Pix escolhido e QR code" width="585" height="1266" loading="lazy">
+      <p><b>4.</b> Paga com Pix ou cartão de teste e recebe o número do pedido</p></li>
+  </ol>
+
+  <h2>Como fiz</h2>
+  <p class="read">Antes de desenhar, olhei os cursos de inglês brasileiros que mais aparecem em anúncio: Fluency, Cambly, Open English e English Live. Deles vieram o marca-texto no título, os depoimentos com cara de vídeo de celular e a ideia de mostrar o curso funcionando logo na capa. As fontes são General Sans nos títulos e Switzer no texto.</p>
+
+  <div class="row">
+    <img class="shot" src="caso/par-paleta.webp" alt="A primeira capa, azul com foto do Rafa ao lado do título, em cima, e a capa atual em violeta e amarelo com a aula em vídeo, embaixo" width="960" height="1020" loading="lazy">
+    <div><h3>De azul para violeta e amarelo</h3><p>A primeira versão era toda azul, com uma foto do Rafa ao lado do título. Ficou limpa, mas parecia site de qualquer empresa. Os cursos que eu olhei juntam uma cor forte com amarelo, então testei três pares na mesma capa: azul e amarelo, marinho e verde-limão, violeta e amarelo. Fiquei com o violeta, que quase nenhum curso de inglês usa, e troquei a foto parada por uma aula que toca.</p></div>
+  </div>
+  <div class="row">
+    <video class="shot" src="video/rafa-aula.mp4" poster="caso/rafa-chatgpt.webp" muted loop playsinline autoplay preload="none" aria-label="Vídeo de 8 segundos do Rafa falando com a câmera, feito no Flow" width="1280" height="720"></video>
+    <div><h3>A aula do Rafa</h3><p>O Rafa nasceu como uma imagem no ChatGPT: ele de fone, falando com a câmera, num quarto com estante. Levei essa imagem para o Flow e virou um vídeo de 8 segundos, já com a voz. Medi o tempo de cada palavra para a legenda acender junto com a fala, e o vídeo pausa sozinho quando a pessoa rola para longe ou entra na reunião.</p></div>
+  </div>
+  <div class="row">
+    <h3>A página na ordem de quem decide comprar</h3>
+    <div><p>A primeira versão tinha 7 blocos e explicava pouco do curso. Anotei a ordem das seções de cada referência e reorganizei a página em 11 blocos: a pessoa se reconhece no problema, testa na reunião, entende como o curso funciona, conhece o Rafa, vê quem já fez, confere se é para ela, vê tudo o que recebe com preço e garantia, tira as últimas dúvidas e chega no botão de novo.</p></div>
+  </div>
+  <img class="shot wide" src="caso/pagina-inteira.webp" alt="A página inteira dividida em três colunas, de cima para baixo: capa, problema, reunião, como funciona, o que você treina, quem é o Rafa, depoimentos, para quem é, oferta, perguntas e chamada final" width="1932" height="1212" loading="lazy">
+
+  <p class="read" style="margin-top:32px">As pessoas foram geradas no ChatGPT com regras para parecer gente comum, com pele de verdade e luz de janela, e o vídeo da aula no Flow. O site é HTML, CSS e JavaScript, sem biblioteca, testado no computador e no celular. Um teste automático entra na reunião, responde as 3 perguntas, troca as abas, toca e pausa a aula e faz a compra até a confirmação.</p>
+
+<footer class="foot">
+  <a href="index.html" target="_blank" rel="noopener">Abrir o site ↗</a>
+  <a href="../../index.html#trabalhos">Voltar aos trabalhos</a>
+  <small>Curso, professor e alunos fictícios, criados para portfólio. Imagens e vídeo gerados com IA.</small>
+</footer>
+</main>
+<script src="en.js"></script>
+<script src="../../i18n.js" data-pos="br"></script>
+</body>
+</html>

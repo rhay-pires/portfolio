@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhayanne Pires · Tecnologia, edição de vídeo e design</title>
+<meta name="description" content="Sites, plataformas, vídeos e conteúdo para redes sociais. Conheça meus projetos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rhayanne Pires · Tecnologia, edição de vídeo e design">
+<meta property="og:description" content="Sites, plataformas, vídeos e conteúdo para redes sociais. Conheça meus projetos.">
+<meta property="og:url" content="https://rhay-pires.github.io/portfolio/">
+<meta property="og:image" content="https://rhay-pires.github.io/portfolio/img/previa-link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<style>
+:root { --carvao: #141212; --rosa: #f0239a; --rosa2: #f78cc5; --rosa3: #fcd3e8; --amarelo: #fff1a8; --papel: #fbf7f2;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--papel); color: var(--carvao); font-family: var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+
+/* topo mínimo: sem menu */
+.top { position: fixed; z-index: 20; inset: 18px 22px auto; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.top > * { pointer-events: auto; }
+.top { display: grid; grid-template-columns: 1fr auto 1fr; }
+.free { justify-self: start; display: inline-flex; align-items: center; gap: 9px; font: 600 14px var(--sans); background: var(--papel); padding: 10px 16px; border-radius: 999px; }
+.free b { width: 9px; height: 9px; border-radius: 50%; background: #2fae58; box-shadow: 0 0 0 0 rgba(47,174,88,.6); animation: pulso 1.6s infinite; }
+@keyframes pulso { to { box-shadow: 0 0 0 10px rgba(47,174,88,0); } }
+.nav { display: flex; gap: 2px; background: var(--papel); padding: 5px; border-radius: 999px; }
+.nav a { color: var(--carvao); text-decoration: none; font: 600 15px var(--sans); padding: 9px 18px; border-radius: 999px; transition: background .2s, color .2s; }
+.nav a:hover { background: var(--amarelo); }
+.nav a.on { background: var(--carvao); color: #fff; }
+@media (max-width: 760px) { .top { grid-template-columns: 1fr; justify-items: center; gap: 8px; } .nav a { padding: 8px 12px; font-size: 14px; } }
+
+/* céu de pixels */
+.hero { position: relative; height: 200svh; }
+.sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+#pix { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.title { position: relative; z-index: 2; text-align: center; width: min(1200px, 92vw); }
+.title h1 { margin: 0; font: 800 clamp(48px, 8.4vw, 132px)/.92 var(--sans); letter-spacing: -.055em; }
+.title h1 .s { font: 400 italic 1.12em/.8 var(--serif); letter-spacing: -.02em; }
+.title h1 mark { background: linear-gradient(transparent 55%, var(--amarelo) 55% 92%, transparent 92%); color: inherit; padding: 0 .06em; }
+.chip { display: inline-block; vertical-align: middle; width: 1.35em; height: .82em; border-radius: .14em; overflow: hidden; margin: 0 .05em; translate: 0 -.06em; background: var(--rosa); }
+.chip canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.title p { margin: 28px auto 0; max-width: 560px; font: 500 clamp(16px, 1.4vw, 19px)/1.55 var(--sans); }
+.hint { position: absolute; z-index: 2; bottom: 22px; left: 50%; translate: -50% 0; font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+
+/* faixa curva (two26) */
+.ribbon { position: relative; z-index: 5; margin-top: -300px; height: 300px; pointer-events: none; }
+.ribbon svg { width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 760px) { .ribbon { height: 150px; margin-top: -150px; } }
+.ribbon text { font: 800 46px var(--sans); letter-spacing: -.03em; fill: #fff; text-transform: uppercase; }
+
+/* o resto do site (como já está, só nas cores novas) */
+.wf { width: min(1100px, 90vw); margin: 0 auto 26px; border: 2px dashed #d9cfc6; border-radius: 26px; padding: 38px; display: grid; gap: 6px; }
+.wf b { font: 800 30px var(--sans); letter-spacing: -.04em; }
+.wf span { font: 500 15px var(--sans); color: #7d746d; }
+.nota { width: min(1100px, 90vw); margin: 60px auto 90px; font: 500 14px/1.6 var(--sans); color: #7d746d; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .free b { animation: none; } }
+
+/* capa: ela andando no lugar enquanto os 3 cenários coloridos passam com a rolagem */
+.capa { position: relative; height: 240svh; background: var(--carvao); }
+.palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.trilha { position: absolute; inset: 0 auto 0 0; display: flex; height: 100%; will-change: transform; }
+.trilha img { display: block; height: 100%; width: max(100vw, 177.8svh); object-fit: cover; flex: none; }
+.capa h1 { position: absolute; z-index: 2; top: clamp(88px, 11svh, 120px); left: 50%; translate: -50% 0; margin: 0; width: min(1000px, 90vw); text-align: center;
+  color: var(--carvao); font: 800 clamp(34px, 4.4vw, 72px)/.92 var(--sans); letter-spacing: -.055em; }
+/* a cor da letra muda exatamente onde a parede muda (o degradê é posicionado no script), então nunca some no meio da troca */
+.capa h1 .p { display: inline-block; padding: .2em .12em; margin: -.2em -.12em; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-color: var(--carvao); }
+.capa h1 .s { font: 400 italic 1.1em/.8 var(--serif); letter-spacing: -.02em; }
+.capa h1 .p { transition: opacity .4s; }
+.capa h1 .p.fora { opacity: .66; }
+.anda { position: absolute; z-index: 3; left: 50%; bottom: 3svh; translate: -50% 0; height: min(66svh, 720px); width: auto; pointer-events: none; }
+.sombra { position: absolute; z-index: 2; left: 50%; bottom: calc(3svh - 10px); translate: -50% 0; width: min(28svh, 300px); height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20,18,18,.28), transparent); }
+/* menu escuro em cima das paredes coloridas */
+.free, .nav { background: var(--carvao); color: var(--papel); }
+.nav a { color: var(--papel); }
+.nav a:hover { background: var(--amarelo); color: var(--carvao); }
+.nav a.on { background: var(--papel); color: var(--carvao); }
+@media (max-width: 760px) {
+  .capa h1 { top: 120px; font-size: clamp(34px, 10vw, 44px); }
+  .anda { height: 58svh; bottom: 5svh; }
+  .sombra { bottom: calc(5svh - 10px); width: 26svh; }
+}
+#ceu .title h1 { font: 800 clamp(52px, 8vw, 130px)/.92 var(--sans); letter-spacing: -.055em; margin: 0; }
+#ceu .title h1 .s { font: 400 italic 1.1em/.85 var(--serif); color: var(--rosa); }
+.mail { display: inline-block; margin-top: 34px; font: 700 clamp(20px, 2vw, 28px) var(--sans); color: #fff; background: var(--carvao); padding: 18px 30px; border-radius: 999px; text-decoration: none; }
+.mail:hover { background: var(--rosa); }
+/* PT / EN: discreto, dentro da pílula do menu */
+.lang { position: relative; margin-left: 7px; border: 0; background: none; color: var(--papel); font: 700 12px var(--sans); letter-spacing: .08em; padding: 9px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background .2s, color .2s; }
+.lang::before { content: ""; position: absolute; left: -4px; top: 32%; bottom: 32%; width: 1px; background: rgba(251,247,242,.22); }
+.lang span { opacity: .38; transition: opacity .2s; }
+.lang span.on { opacity: 1; }
+.lang i { font-style: normal; opacity: .3; }
+.lang:hover { background: var(--amarelo); color: var(--carvao); }
+.lang:focus-visible, .nav a:focus-visible { outline: 2px solid var(--amarelo); outline-offset: 2px; }
+@media (max-width: 760px) { .lang { padding: 8px 10px; margin-left: 5px; } }
+@media (max-width: 420px) { .nav a { padding: 8px 8px; font-size: 13px; } .lang { padding: 8px 7px; gap: 3px; margin-left: 5px; font-size: 11px; } .lang::before { left: -3px; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="free"><b></b>disponível para projetos</span>
+  <nav class="nav" aria-label="Seções"><a class="on" href="#">home</a><a href="#trabalhos">trabalhos</a><a href="#sobre">sobre</a><a href="#contato">contato</a><button class="lang" id="lang" type="button" aria-label="Read in English"><span data-l="pt">PT</span><i>/</i><span data-l="en">EN</span></button></nav>
+  <span></span>
+</header>
+
+<section class="capa" id="capa">
+  <div class="palco">
+    <div class="trilha" id="trilha" aria-hidden="true">
+      <img src="img/cenarios/cor-tec.webp" alt="">
+      <img src="img/cenarios/cor-set.webp" alt="">
+      <img src="img/cenarios/cor-design.webp" alt="">
+    </div>
+    <h1><span class="p">Tecnologia,</span><br><span class="p s">edição de vídeo</span> <span class="p">e design.</span></h1>
+    <div class="sombra"></div>
+    <video class="anda" src="img/andando-v3-leve.webm" autoplay muted loop playsinline aria-label="Avatar da Rhay andando"></video>
+    <script>
+    /* Safari e qualquer navegador de iPhone não mostram vídeo webm com fundo transparente: ali entra a versão em imagem animada */
+    (() => { const u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1), safari = /Safari/.test(u) && !/Chrome|Chromium|Edg|Firefox|Android/.test(u);
+      const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!ios && !safari && !parado) return; const v = document.querySelector('.anda'), i = new Image(); i.className = 'anda'; i.alt = 'Avatar da Rhay andando'; i.src = parado ? 'img/andando-parada.webp' : 'img/andando-v3-iphone.webp'; v.replaceWith(i); })();
+    </script>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true">
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path d="M-100,230 C300,60 700,320 1100,120 S1500,60 1600,90 L1600,420 L-100,420 Z" fill="#fbf7f2"/>
+    <path id="curva" d="M-100,230 C300,60 700,320 1100,120 S1500,60 1600,90" fill="none" stroke="#f0239a" stroke-width="86" stroke-linecap="round"/>
+    <text dy="16"><textPath id="tp" href="#curva" startOffset="0">sites ✺ edição de vídeo ✺ design ✺ disponível para projetos ✺ sites ✺ edição de vídeo ✺ design ✺ disponível para projetos ✺ sites ✺ edição de vídeo ✺ design ✺</textPath></text>
+  </svg>
+</div>
+
+<div id="resto">
+  <section class="band about" id="sobre"><div class="wrap about__grid">
+    <div class="about__foto rv">
+      <img src="assets/eu-grande.jpg?v=2" alt="Foto da Rhay" width="800" height="1000" loading="lazy">
+      <span class="foto__leg">eu, hoje</span>
+      <ul class="loves" aria-label="Do que eu gosto">
+        <li class="t1"><span aria-hidden="true">📖</span> leitura</li>
+        <li class="t2"><span aria-hidden="true">🏃‍♀️</span> corrida</li>
+        <li class="t3"><span aria-hidden="true">🎬</span> filmes e séries</li>
+        <li class="t4"><span aria-hidden="true">✍️</span> resenhas</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <h2 class="big">Oi, eu sou a Rhayanne <span class="wave" aria-hidden="true">👋</span></h2>
+      <p class="about__form">Formada em Letras · estudante de TI</p>
+      <p class="about__txt">Trabalho com desenvolvimento web, edição de vídeo e redes sociais. Crio sites, plataformas, dashboards, vídeos, posts e stories, usando inteligência artificial como ferramenta no processo.</p>
+      <p class="about__txt">Fora do computador, eu leio muito, corro e não largo um bom filme ou uma série. É sobre isso que eu falo no Instagram e no TikTok.</p>
+    </div>
+  </div></section>
+
+  <section class="faco" aria-label="O que eu faço">
+    <div class="sala sala--tec"><div class="wrap row2 rv"><small class="eb">O que eu faço</small><span class="n">01</span><h3>Programo</h3><p>Sites, plataformas e dashboards, da parte que a pessoa vê à lógica que faz tudo funcionar.</p></div></div>
+    <div class="sala sala--set"><div class="wrap row2 rv"><span class="n">02</span><h3>Edito</h3><p>Cortes, legendas e motion graphics. Também gero cenas com IA e faço a edição dos vídeos.</p></div></div>
+    <div class="sala sala--des"><div class="wrap row2 rv"><span class="n">03</span><h3>Crio</h3><p>Design de posts, stories e reels para redes sociais. Também analiso os números dos perfis.</p></div></div>
+  </section>
+
+  <section class="band projs" id="trabalhos"><div class="wrap">
+    <h2 class="big rv">Projetos</h2>
+    <div class="pgrid">
+      <article class="proj rv" style="--c:#fc88bd">
+        <a class="proj__img" href="projetos/lume/caso.html"><img src="projetos/lume/caso/v4/capa.webp" alt="Capa da loja Lume: vídeo de uma mulher passando sérum e o nome LUME" width="1440" height="900" loading="lazy"></a>
+        <h3>Lume</h3>
+        <p class="proj__lead">Loja de skincare com quiz de rotina.</p>
+        <p class="proj__desc">A pessoa responde a 3 perguntas, recebe uma sugestão de rotina com o motivo de cada produto e finaliza a compra com Pix ou cartão na própria página.</p>
+        <p class="proj__tools">HTML · CSS · JavaScript · imagens geradas por IA</p>
+        <p class="proj__links"><a class="pill" href="projetos/lume/index.html" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="projetos/lume/caso.html">Como fiz <em>→</em></a></p>
+      </article>
+      <article class="proj rv" style="--c:#2437f5">
+        <a class="proj__img" href="projetos/ingles/caso.html"><img src="projetos/ingles/caso/capa.webp" alt="Capa do Inglês de Reunião: título com sem travar em marca-texto amarelo e a aula do Rafa em vídeo" width="1440" height="1000" loading="lazy"></a>
+        <h3>Inglês de Reunião</h3>
+        <p class="proj__lead">Página de venda de um curso de inglês.</p>
+        <p class="proj__desc">Quem visita assiste a um trecho de aula, responde ao chefe numa reunião simulada e compra no fim, com Pix ou cartão.</p>
+        <p class="proj__tools">HTML · CSS · JavaScript · imagens e vídeo gerados por IA</p>
+        <p class="proj__links"><a class="pill" href="projetos/ingles/index.html" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="projetos/ingles/caso.html">Como fiz <em>→</em></a></p>
+      </article>
+      <article class="proj rv" style="--c:#fdd452">
+        <div class="proj__img"><img src="projetos/kiki/caso/telas.webp" alt="Partes de três telas do app Kiki no celular, com dados fictícios" width="1600" height="1000" loading="lazy"><span class="tag-f">dados fictícios</span></div>
+        <h3>Kiki</h3>
+        <p class="proj__lead">Dashboard pessoal de rotina e finanças.</p>
+        <p class="proj__desc">Desenvolvi meu dashboard para organizar tarefas, agenda, faturas, leituras e ideias de posts. Funciona no iPhone, até sem internet. As telas usam dados fictícios.</p>
+        <p class="proj__tools">HTML · CSS · JavaScript · Firebase</p>
+      </article>
+    </div>
+    <h3 class="mid rv">Da faculdade <em>e de teste técnico</em></h3>
+    <div class="pgrid pgrid--2">
+      <article class="proj rv" style="--c:#fdd452">
+        <a class="proj__img" href="https://github.com/rhay-pires/assistente-de-estagio" target="_blank" rel="noopener"><img src="projetos/faculdade/prime.webp" alt="Tela inicial do Prime: envio do currículo e da vaga" width="1440" height="825" loading="lazy"></a>
+        <h3>Prime</h3>
+        <p class="proj__lead">Compara o currículo do aluno com a vaga de estágio.</p>
+        <p class="proj__desc">Remove dados pessoais do texto antes de enviar para a IA e apresenta a análise sem decidir se a pessoa serve ou não para a vaga. Projeto feito em grupo.</p>
+        <p class="proj__tools">Next.js · TypeScript · IA</p>
+        <p class="proj__links"><a class="pill pill--claro" href="https://github.com/rhay-pires/assistente-de-estagio" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
+      </article>
+      <article class="proj rv" style="--c:#fcd3e8">
+        <a class="proj__img" href="https://github.com/rhay-pires/anamnese-clinica" target="_blank" rel="noopener"><img src="projetos/faculdade/anamnese.webp" alt="Painel da Anamnese Clínica com pacientes fictícios" width="1440" height="825" loading="lazy"></a>
+        <h3>Anamnese Clínica</h3>
+        <p class="proj__lead">Organiza o que o paciente conta antes da consulta.</p>
+        <p class="proj__desc">A pessoa responde a perguntas com apoio de IA, e o profissional recebe o relato organizado para revisar. O sistema não faz diagnóstico. Projeto feito em grupo.</p>
+        <p class="proj__tools">Next.js · TypeScript · PostgreSQL · IA</p>
+        <p class="proj__links"><a class="pill pill--claro" href="https://github.com/rhay-pires/anamnese-clinica" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
+      </article>
+      <article class="proj rv" style="--c:#2437f5">
+        <a class="proj__img" href="https://faculdade-ouvidoria.infinityfreeapp.com" target="_blank" rel="noopener"><img src="projetos/faculdade/ouvidoria.webp" alt="Formulário da Ouvidoria acadêmica" width="1440" height="825" loading="lazy"></a>
+        <h3>Ouvidoria acadêmica</h3>
+        <p class="proj__lead">Um canal para o aluno falar com a faculdade.</p>
+        <p class="proj__desc">A pessoa registra uma manifestação, recebe um protocolo e acompanha por ele.</p>
+        <p class="proj__tools">React · PHP · MySQL</p>
+        <p class="proj__links"><a class="pill" href="https://faculdade-ouvidoria.infinityfreeapp.com" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="https://github.com/rhay-pires/faculdade_ouvidoria" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
+      </article>
+      <article class="proj rv" style="--c:#fc88bd">
+        <a class="proj__img" href="https://rhay-pires.github.io/lince/" target="_blank" rel="noopener"><img src="projetos/faculdade/lince.webp" alt="Tela de pedido do Lince Delivery" width="1440" height="825" loading="lazy"></a>
+        <h3>Lince Delivery</h3>
+        <p class="proj__lead">Teste técnico de uma vaga júnior.</p>
+        <p class="proj__desc">As regras de frete, cupom e pedido mínimo funcionando num delivery, com 10 testes. Feito em dupla.</p>
+        <p class="proj__tools">JavaScript · Python</p>
+        <p class="proj__links"><a class="pill" href="https://rhay-pires.github.io/lince/" target="_blank" rel="noopener">Ver o site <em>↗</em></a><a class="pill pill--claro" href="https://github.com/rhay-pires/lince" target="_blank" rel="noopener">Ver o código <em>↗</em></a></p>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="band res" id="resultados"><div class="wrap">
+    <div class="res__head rv">
+      <h2 class="big">Do zero<br>em <em>1 mês</em></h2>
+      <div class="res__txt"><p class="res__lead">Criei um perfil do zero no Instagram, sem anúncios.</p><p>É um perfil de cultura pop, com livros, filmes e séries. Roteiro, edição, legendas e motion são feitos por mim. Estes são os números dos últimos 30 dias, vistos em 23/12/2026.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat stat--g rv"><b data-count="15484">0</b><span>visualizações em 30 dias</span></div>
+      <div class="stat stat--s rv"><b><span data-count="446">0</span></b><span>seguidores, começando do zero</span></div>
+      <div class="stat rv"><b data-count="11266">0</b><span>pessoas que assistiram</span></div>
+      <div class="stat rv"><b><span data-count="86">0</span>%</b><span>das visualizações vieram de quem não me segue</span></div>
+      <div class="stat rv"><b data-count="1973">0</b><span>interações com o conteúdo</span></div>
+      <div class="stat rv"><b data-count="739">0</b><span>visitas ao perfil</span></div>
+    </div>
+    <div class="prova">
+      <picture class="print print--painel rv"><source media="(max-width: 700px)" srcset="assets/prova/painel-cel.webp" width="325" height="340"><img src="assets/prova/painel.webp" width="1568" height="643" loading="lazy" alt="Print do painel do Instagram: 15.484 visualizações nos últimos 30 dias"></picture>
+      <div class="print rv"><img src="assets/prova/seguidores-cel.webp" width="325" height="150" loading="lazy" alt="Print do painel do Instagram: 446 seguidores"></div>
+      <div class="print rv"><img src="assets/prova/interacoes-cel.webp" width="325" height="150" loading="lazy" alt="Print do painel do Instagram: 1.973 interações"></div>
+      <p class="prova__nota rv">Prints do painel profissional do Instagram, em 23/12/2026.</p>
+    </div>
+    <p class="res__mid rv">Os vídeos que mais rodaram</p>
+    <div class="phones">
+      <figure class="phone rv"><video data-src="assets/resultados/percy.mp4" poster="assets/resultados/percy.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>4.260</b> views<span>Percy Jackson pra quem nunca viu</span></figcaption></figure>
+      <figure class="phone rv"><video data-src="assets/resultados/grinch-v2.mp4" poster="assets/resultados/grinch.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.601</b> views<span>Por que o Grinch odeia o Natal</span></figcaption></figure>
+      <figure class="phone rv"><video data-src="assets/resultados/jv1.mp4" poster="assets/resultados/jv1.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.592</b> views<span>Jogos Vorazes em 1 minuto</span></figcaption></figure>
+      <figure class="phone rv"><video data-src="assets/resultados/santo.mp4" poster="assets/resultados/santo.jpg" muted loop playsinline preload="none"></video><button class="pausa" type="button" aria-label="Pausar vídeo"></button><figcaption><b>1.359</b> views<span>A Cabeça do Santo</span></figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band tools" id="ferramentas"><div class="wrap">
+    <h2 class="big rv">Ferramentas</h2>
+    <div class="pile" id="pile">
+      <span class="st c1">JavaScript</span><span class="st c2">React</span><span class="st c3">Tailwind</span><span class="st c4">HTML</span><span class="st c5">CSS</span><span class="st c1">SQL</span><span class="st c2">PHP</span><span class="st c3">Python</span><span class="st c4">Firebase</span><span class="st c5">Git</span><span class="st c1">CapCut</span><span class="st c2">Hyperframes</span><span class="st c3">Flow</span><span class="st c4">Canva</span><span class="st c5">ChatGPT</span><span class="st c1">Claude</span>
+    </div>
+  </div></section>
+
+  <section class="traj" id="trajetoria"><div class="mesa" id="mesa">
+    <h2 class="big">Como tudo começou</h2>
+    <div class="fotos">
+      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-crianca.webp" loading="lazy" alt="Rhay criança"></div><figcaption><p>Desde criança eu vivo no computador, fazendo montagem no PhotoScape.</p></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-medio.webp" loading="lazy" alt="Rhay no ensino médio, de uniforme"></div><figcaption><p>No ensino médio eu já editava vídeo.</p></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-letras.webp" loading="lazy" alt="Rhay na faculdade de Letras, com livros"></div><figcaption><p>Aí fui fazer faculdade e me formei em Letras, na Unesp.</p></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-ti.webp" loading="lazy" alt="Rhay em TI, de headphone"></div><figcaption><p>Um ano depois, comecei TI na Univesp, curso que ainda estou fazendo.</p></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img class="cena-f" src="img/trajetoria/foto-hoje.webp" loading="lazy" alt="Rhay hoje"></div><figcaption><p>Hoje desenvolvo plataformas, edito vídeos e uso inteligência artificial como ferramenta.</p></figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band hist" id="historia"><div class="wrap">
+    <h2 class="big rv">Minha história, <span class="s">em 44 segundos</span></h2>
+    <div class="hist__frame rv">
+      <video id="histVid" data-pt="assets/historia/minha-historia-pt.mp4" data-en="assets/historia/minha-historia-en.mp4" poster="assets/historia/capa2-pt.jpg" data-capa-pt="assets/historia/capa2-pt.jpg" data-capa-en="assets/historia/capa2-en.jpg" controls preload="none" playsinline></video>
+      <button class="hist__play" type="button" hidden><i aria-hidden="true"></i><span>Assistir</span></button>
+    </div>
+    <p class="hist__nota rv">Roteiro, motion e montagem feitos por mim. Aperte o play para ouvir.</p>
+  </div></section>
+
+  <section class="band y2k" id="infancia" aria-label="Internet de 2012"><div class="wrap">
+    <p class="y2k__lead rv">Em 2012 era assim: scrap no Orkut, plantação na fazendinha e foto no Facebook. Pode mexer.</p>
+    <div class="xp rv" id="xp">
+      <div class="xp__bar"><span>internet_da_rhay_2012.exe</span><i>_</i><i>□</i><i class="x">×</i></div>
+      <div class="xp__body">
+        <div class="dial"><p>Conectando à internet discada…</p><div class="dial__bar"><i></i></div><small>por favor, não tire o telefone do gancho</small></div>
+        <div class="xp__grid">
+          <div class="xp__col">
+            <div class="card perfil">
+              <div class="perfil__top"><img src="assets/eu-crianca.jpg" alt="Rhay criança segurando um tablet" loading="lazy"><div><strong>Rhay ★</strong><span>10 anos · interior de SP</span><span>fãs: 128 ★</span></div></div>
+              <p class="perfil__status">“Desde 2012 mexendo em coisas que não devia no computador.”</p>
+              <div class="perfil__meter"><span>confiável</span><i style="--v:3"></i><span>legal</span><i style="--v:3"></i><span>nerd</span><i style="--v:3"></i></div>
+              <p class="sorte" id="sorte" title="clique para outra sorte"><b>sorte do dia:</b> <span>Hoje seu código vai funcionar de primeira. Aproveite, é raro.</span> <small>(clique)</small></p>
+            </div>
+          </div>
+          <div class="card"><b>scraps (4)</b><div class="scraps" tabindex="0" role="group" aria-label="scraps">
+            <div class="scrap"><header><b>amigaa ♡</b><span>24/11/2012</span></header><p>migaaaa vc viu meu depoimento?? aceita lá *-*</p></div>
+            <div class="scrap"><header><b>best sz</b><span>19/11/2012</span></header><p>entra no msn logooo, tenho babado pra te contar kkkkk</p></div>
+            <div class="scrap"><header><b>divaah ✿</b><span>12/11/2012</span></header><p>amg faz uma montagem pra mim no photoscape?? suas fotos ficam lindas :3</p></div>
+            <div class="scrap"><header><b>bff forever</b><span>08/11/2012</span></header><p>amanhã guarda lugar pra mim na sala hein!! te dolu s2</p></div>
+          </div></div>
+          <div class="card farm" id="farm">
+            <span class="farm__sign">🌻 fazendinha da Rhay</span>
+            <div class="farm__hud"><span>Nível <span id="fLvl">1</span></span><div class="farm__xp"><i id="fXp"></i></div><span>💰 <span id="coins">0</span></span></div>
+            <div class="farm__grid" id="farmGrid"></div>
+            <small id="farmTip">Clique na terra para plantar. Quando brilhar ✨, clique para colher.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<section class="hero" id="ceu">
+  <div class="sticky">
+    <canvas id="pix" aria-hidden="true"></canvas>
+    <div class="title" id="contato">
+      <h1>Tem uma ideia?<br><span class="s">Me conta.</span></h1>
+      <a class="mail" href="mailto:toria.contato@outlook.com">toria.contato@outlook.com ↗</a>
+      <p class="redes"><a href="https://www.linkedin.com/in/rhayanne-victoria/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/rhay-pires" target="_blank" rel="noopener">GitHub ↗</a></p>
+    </div>
+  </div>
+</section>
+<footer id="rodape"><span>© 2026 Rhayanne Pires · Todos os direitos reservados</span><a href="#">voltar ao topo ↑</a></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- céu de pixels de São Paulo: nuvens rosa, sol ou lua na hora real, rastro amarelo no mouse ---------- */
+(() => {
+  const cv = document.getElementById('pix'), ctx = cv.getContext('2d'), hero = document.getElementById('ceu'), txtBox = document.getElementById('contato');
+  let CELL = 22, cols, rows, mouse = { x: -999, y: -999 };
+  const rgb = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+  const NUV = ['#fcd3e8', '#f78cc5', '#f0239a'].map(rgb), SOL = rgb('#ffe14d'), SOL2 = rgb('#fff1a8'), LUA = rgb('#141212'), AM = rgb('#ffe14d');
+  function size() { CELL = innerWidth < 760 ? 11 : 22; cols = Math.ceil(innerWidth / CELL); rows = Math.ceil(innerHeight / CELL); cv.width = cols; cv.height = rows; }
+  addEventListener('resize', size); size();
+  // rastro: pixels amarelos que o mouse vai deixando
+  let rastro = [];
+  addEventListener('pointermove', (e) => {
+    mouse.x = e.clientX / CELL; mouse.y = e.clientY / CELL;
+    if (reduce) return;
+    for (let k = 0; k < 3; k++) rastro.push({ x: Math.round(mouse.x + (Math.random() - .5) * 5), y: Math.round(mouse.y + (Math.random() - .5) * 4), v: 1 });
+    if (rastro.length > 260) rastro.splice(0, rastro.length - 260);
+  });
+  // hora de São Paulo → posição do sol (6h–18h) ou da lua
+  function astro() {
+    const t = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).format(new Date());
+    const h = +t.slice(0, 2) + +t.slice(3, 5) / 60, dia = h >= 6 && h < 18;
+    const f = dia ? (h - 6) / 12 : ((h + 6) % 24) / 12;               // 0 nascendo → 1 se pondo
+    // fica sempre num canto de cima, nunca atrás do texto
+    return { dia, x: f < .5 ? .07 + f * .34 : .76 + (f - .5) * .34, y: innerWidth < 760 ? .21 : .2 - Math.sin(f * Math.PI) * .08 };
+  }
+  let A = astro(); setInterval(() => { A = astro(); }, 30000);
+  const P = new Uint8Array(512); for (let i = 0; i < 256; i++) P[i] = i;
+  for (let i = 255; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [P[i], P[j]] = [P[j], P[i]]; } for (let i = 0; i < 256; i++) P[i + 256] = P[i];
+  const fade = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+  const h = (x, y) => P[P[x & 255] + (y & 255)] / 255;
+  function noise(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = fade(x - xi), yf = fade(y - yi);
+    return lerp(lerp(h(xi, yi), h(xi + 1, yi), xf), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), xf), yf); }
+  const fbm = (x, y) => noise(x, y) * .6 + noise(x * 2.1, y * 2.1) * .3 + noise(x * 4.3, y * 4.3) * .1;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const r = hero.getBoundingClientRect(); if (r.bottom < 0) return;
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const lim = .52 + p * .42;
+    const tt = reduce ? 0 : t / 9000;
+    const img = ctx.createImageData(cols, rows), d = img.data;
+    const put = (i, c) => { d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; };
+    const R = innerWidth < 760 ? 5.4 : Math.max(4, Math.min(cols, rows) * .08), sx = Math.max(A.x * cols, R + 1),
+      // no celular o texto ocupa a largura toda: o astro fica sempre acima dele
+      sy = innerWidth < 760 ? Math.min(A.y * rows, (txtBox.getBoundingClientRect().top - cv.getBoundingClientRect().top) / CELL - R - 1.6) : A.y * rows, pulso = reduce ? 0 : Math.sin(t / 700) * .6;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const i = (y * cols + x) * 4;
+      // nuvens
+      // mais limpo: nuvens só embaixo e nas pontas, e um vão livre em volta do texto
+      const cx = (x / cols - .5) * 2, cy = (y / rows - .5) * 2;
+      let v = fbm(x * CELL / 22 * .07 + tt, y * CELL / 22 * .11 - tt * .4) * .55 + Math.max(0, cy - .3) * 1.15 + Math.max(0, Math.hypot(cx, cy * 1.2) - 1.1) * .8
+        - Math.max(0, 1 - Math.hypot(cx * 1.05, (cy + .05) * 1.8)) * 1.3;
+      const dm = Math.hypot(x - mouse.x, (y - mouse.y) * 1.2); if (dm < 6) v -= (6 - dm) * .09;
+      if (v > lim + .3) put(i, NUV[2]); else if (v > lim + .16) put(i, NUV[1]); else if (v > lim) put(i, NUV[0]);
+      // sol ou lua por cima das nuvens, com contorno
+      const ds = Math.hypot(x - sx, (y - sy) * 1.05);
+      if (A.dia) { if (ds < R - 1) put(i, SOL); else if (ds < R) put(i, LUA); else if (ds < R + 1.8 + pulso && (x + y) % 2 === 0) put(i, SOL2); }
+      else { const fora = Math.hypot(x - sx - R * .5, y - sy + R * .3) > R * .8; if (ds < R - 1 && fora) put(i, SOL2); else if (ds < R && fora) put(i, LUA); }
+    }
+    // rastro amarelo por cima
+    const tb = txtBox.getBoundingClientRect(), bx0 = tb.left / CELL - 1, bx1 = tb.right / CELL + 1, by0 = tb.top / CELL - 1, by1 = tb.bottom / CELL + 1;
+    for (const c of rastro) { c.v -= .018; const emCima = c.x > bx0 && c.x < bx1 && c.y > by0 && c.y < by1; // o rastro não passa por cima do texto
+      if (!emCima && c.v > 0 && c.x >= 0 && c.y >= 0 && c.x < cols && c.y < rows && (c.v > .35 || (c.x + c.y + (t / 120 | 0)) % 2)) put((c.y * cols + c.x) * 4, AM); }
+    rastro = rastro.filter((c) => c.v > 0);
+    ctx.putImageData(img, 0, 0);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- capa: cenários passam da direita para a esquerda conforme a rolagem ---------- */
+(() => {
+  const capa = document.getElementById('capa'), trilha = document.getElementById('trilha');
+  const partes = [...capa.querySelectorAll('h1 .p')], h1 = capa.querySelector('h1');
+  const cores = ['#141212', '#fbf7f2', '#141212'], letras = [...h1.querySelectorAll('.p')]; // parede amarela, azul, rosa
+  let alvo = 0, atual = 0;
+  function medir() {
+    const r = capa.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    // para um pouco em cada cenário: segura, anda, segura, anda, segura
+    const ease = (t) => t * t * (3 - 2 * t), clamp = (t) => Math.min(1, Math.max(0, t));
+    const q = p < .5 ? ease(clamp((p - .14) / .26)) * .5 : .5 + ease(clamp((p - .6) / .26)) * .5;
+    alvo = q * Math.max(0, trilha.scrollWidth - innerWidth);
+    const i = Math.round(q * 2);
+    partes.forEach((el, k) => el.classList.toggle('fora', k !== i && p > .02));
+  }
+  (function f() {
+    atual += (alvo - atual) * (reduce ? 1 : .12); trilha.style.transform = `translate3d(${-atual}px,0,0)`;
+    // cada pedaço do título recebe a cor da parede que está atrás dele, ponto a ponto
+    const w = trilha.children[0].offsetWidth, a = Math.round(atual);
+    if (h1.dataset.a !== a + '|' + innerWidth + '|' + h1.offsetWidth) {
+      h1.dataset.a = a + '|' + innerWidth + '|' + h1.offsetWidth;
+      letras.forEach((el) => { const x = el.getBoundingClientRect().left, b1 = w - a - x, b2 = 2 * w - a - x;
+        el.style.backgroundImage = `linear-gradient(90deg, ${cores[0]} ${b1}px, ${cores[1]} ${b1}px ${b2}px, ${cores[2]} ${b2}px)`; });
+    }
+    requestAnimationFrame(f);
+  })();
+  addEventListener('scroll', medir, { passive: true }); addEventListener('resize', medir); medir();
+})();
+
+/* ---------- menu: marca a seção que está na tela ---------- */
+(() => {
+  const nav = [...document.querySelectorAll('.nav a')], alvo = nav.map((a) => a.hash.length > 1 ? document.querySelector(a.hash) : null);
+  function marca() {
+    let melhor = 0, topo = -1e9;
+    alvo.forEach((el, k) => { if (!el) return; const t = el.getBoundingClientRect().top; if (t < innerHeight * .5 && t > topo) { topo = t; melhor = k; } });
+    nav.forEach((a, k) => a.classList.toggle('on', k === melhor));
+  }
+  addEventListener('scroll', marca, { passive: true }); addEventListener('resize', marca); marca();
+})();
+
+/* ---------- faixa curva andando ---------- */
+(() => { const tp = document.getElementById('tp'); let o = 0;
+  (function f() { if (!reduce) { o -= .6; if (o < -1600) o = 0; tp.setAttribute('startOffset', o); } requestAnimationFrame(f); })(); })();
+
+</script>
+<script>
+/* ---------- PT / EN: troca os textos sem recarregar; lembra a escolha ---------- */
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const nav = $$('.nav a'), capa = $$('.capa h1 .p'), wf = $$('.wf');
+  const bl = (i, k) => wf[i] && wf[i].children[k];
+  // [elemento, inglês]; o português é lido da própria página
+  const T = [
+    [$('.free'), '<b></b>open for projects'],
+    [nav[0], 'home'], [nav[1], 'work'], [nav[2], 'about'], [nav[3], 'contact'],
+    [capa[0], 'Tech,'], [capa[1], 'video editing'], [capa[2], 'and design.'],
+    [bl(0, 0), 'Projects'], [bl(0, 1), 'Lume, Inglês de Reunião and Kiki, as they are now (just in the new colors)'],
+    [bl(1, 0), 'From zero in a month'], [bl(1, 1), 'the Instagram numbers and the 4 phones playing video'],
+    [bl(2, 0), 'My story, on video'], [bl(2, 1), 'the video you made, front and center'],
+    [bl(3, 0), 'Journey · Where it all began · Contact'], [bl(3, 1), 'the bottom sections you liked'],
+    [$('#contato h1'), 'Got an idea?<br><span class="s">Tell me.</span>'],
+    [$('.nota'), 'Prototype v8: cover with you walking, the rest of the portfolio (about, projects, results, video, journey, 2012) and a cleaner contact at the end.'],
+  ].filter(([el]) => el).map(([el, en]) => ({ el, en, pt: el.innerHTML }));
+  // fita curva: troca frase por frase, assim continua certa se a ordem mudar
+  const tp = $('#tp'), tpPt = tp && tp.textContent;
+  const fitaEn = (s) => s.replace(/disponível para projetos/gi, 'open for projects').replace(/edição de vídeo/gi, 'video editing').replace(/\bsites\b/gi, 'websites');
+  const attrs = [[$('.nav'), 'aria-label', 'Sections'], [$('.anda'), 'aria-label', "Rhay's avatar walking"]]
+    .filter(([el]) => el).map(([el, a, en]) => ({ el, a, en, pt: el.getAttribute(a) }));
+  const tituloPt = document.title, tituloEn = 'Rhayanne Pires · Tech, video editing and design';
+  const btn = $('#lang');
+
+  function aplica(l) {
+    const en = l === 'en';
+    document.documentElement.lang = en ? 'en' : 'pt-BR';
+    T.forEach((t) => { t.el.innerHTML = en ? t.en : t.pt; });
+    attrs.forEach((t) => t.el.setAttribute(t.a, en ? t.en : t.pt));
+    if (tp) tp.textContent = en ? fitaEn(tpPt) : tpPt;
+    document.title = en ? tituloEn : tituloPt;
+    if (btn) {
+      btn.querySelectorAll('span').forEach((s) => s.classList.toggle('on', s.dataset.l === l));
+      btn.setAttribute('aria-label', en ? 'Ler em português' : 'Read in English');
+    }
+    dispatchEvent(new Event('scroll')); // recalcula a capa (parte acesa do título)
+  }
+  let idioma = localStorage.getItem('idioma') || (/^pt\b/i.test(navigator.language || 'pt') ? 'pt' : 'en');
+  aplica(idioma);
+  btn && btn.addEventListener('click', () => { idioma = idioma === 'en' ? 'pt' : 'en'; localStorage.setItem('idioma', idioma); aplica(idioma); });
+})();
+</script>
+<script src="prototipo-computador.en.js"></script>
+<script src="en-portfolio.js"></script>
+<script src="portfolio.js"></script>
+<script src="i18n.js" data-pula=".top,.capa,.ribbon,#ceu,.nota" data-sem-cabeca></script>
+</body>
+</html>
